@@ -4,15 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#059669" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>SusenasVal 2027 — Validasi Silang KOR → KP (per SLS/NKS)</title>
-  <!-- PWA Manifest Data URI (1 File) -->
-  <link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;Validasi Silang Susenas 2027&quot;,&quot;short_name&quot;:&quot;SusenasVal&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#f8fafc&quot;,&quot;theme_color&quot;:&quot;#059669&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23059669'/%3E%3Cpath d='M56 98l26 26 54-54' stroke='white' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]}" />
   <style>
     :root {
       --bg: #f1f5f9;
-      --surface: rgba(255, 255, 255, 0.84);
+      --surface: rgba(255, 255, 255, 0.86);
       --surface-solid: #ffffff;
       --border: rgba(148, 163, 184, 0.35);
       --text: #0f172a;
@@ -23,7 +19,7 @@
       --danger: #e11d48;
       --danger-soft: rgba(225, 29, 72, 0.1);
       --warning: #d97706;
-      --warning-soft: rgba(217, 119, 6, 0.12);
+      --warning-soft: rgba(217, 119, 6, 0.14);
       --info: #2563eb;
       --info-soft: rgba(37, 99, 235, 0.12);
       --radius: 14px;
@@ -35,17 +31,17 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 50%, #f1f5f9 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 48%, #f1f5f9 100%);
       color: var(--text);
       font-size: 14px;
       line-height: 1.5;
+      min-height: 100%;
     }
 
     #app-root {
       position: fixed;
       inset: 0;
-      z-index: 999999;
       background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 45%, #f1f5f9 100%);
       overflow: hidden;
       display: flex;
@@ -60,26 +56,28 @@
       box-shadow: var(--shadow);
     }
 
+    /* BANNER MODE PREVIEW */
     #preview-banner {
       background: linear-gradient(90deg, #0f172a, #065f46);
       color: #ecfdf5;
-      padding: 6px 16px;
+      padding: 6px 14px;
       font-size: 12px;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      z-index: 100;
+      gap: 10px;
+      flex-shrink: 0;
     }
-    #preview-banner.hidden { display: none !important; }
     .preview-pill {
       background: rgba(255,255,255,0.18);
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
     }
 
+    /* SHELL LAYOUT */
     .app-shell {
       flex: 1;
       display: flex;
@@ -93,7 +91,7 @@
       display: flex;
       flex-direction: column;
       border-right: 1px solid var(--border);
-      background: rgba(255,255,255,0.78);
+      background: rgba(255,255,255,0.82);
       backdrop-filter: blur(16px);
       flex-shrink: 0;
     }
@@ -102,21 +100,22 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 0 8px 18px;
+      padding: 0 6px 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .brand-icon {
-      width: 38px; height: 38px;
+      width: 38px;
+      height: 38px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #059669, #10b981);
+      background: linear-gradient(135deg, #059669, #047857);
       color: #fff;
       display: grid;
       place-items: center;
       flex-shrink: 0;
       box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
     }
-    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; color: var(--text); }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
     .brand-sub { font-size: 11px; color: var(--text-muted); }
 
     .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
@@ -152,14 +151,14 @@
       margin-top: 12px;
       padding: 12px;
       border-radius: var(--radius-sm);
-      background: rgba(241,245,249,0.9);
+      background: rgba(241, 245, 249, 0.9);
       border: 1px solid var(--border);
     }
     .user-name { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .user-role {
       display: inline-block;
       margin-top: 3px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       padding: 1px 8px;
       border-radius: 999px;
@@ -174,24 +173,25 @@
       padding: 22px 24px 36px;
       min-width: 0;
     }
+
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
     .page-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
     .page-desc { font-size: 13px; color: var(--text-muted); }
 
-
+    /* MOBILE HEADER & BOTTOM NAV */
     .mobile-header {
       display: none;
       align-items: center;
       justify-content: space-between;
       padding: 10px 14px;
-      background: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
@@ -199,13 +199,14 @@
     .bottom-nav {
       display: none;
       position: fixed;
-      left: 10px; right: 10px; bottom: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
       z-index: 90;
       padding: 6px;
       border-radius: 18px;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255,255,255,0.94);
       backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
       justify-content: space-around;
@@ -228,17 +229,52 @@
     }
     .bnav-item.active { color: var(--primary-hover); background: var(--primary-soft); }
 
+    /* GRID & CARDS */
     .grid { display: grid; gap: 14px; }
     .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
     .card { border-radius: var(--radius); padding: 18px; }
     .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .kpi-value { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+    .kpi-value { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
     .kpi-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Progress Bar SLS */
+    /* GARIS KEMISKINAN BANNER */
+    .gk-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .gk-banner.warn {
+      background: rgba(255, 241, 242, 0.94);
+      border-color: rgba(225, 29, 72, 0.3);
+      color: #881337;
+    }
+    .gk-banner.ok {
+      background: rgba(236, 253, 245, 0.94);
+      border-color: rgba(5, 150, 105, 0.3);
+      color: #064e3b;
+    }
+    .gk-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .gk-banner.warn .gk-icon { background: #ffe4e6; color: #e11d48; }
+    .gk-banner.ok .gk-icon { background: #d1fae5; color: #059669; }
+
+    /* PROGRESS BAR */
     .progress-track {
       width: 100%;
       height: 8px;
@@ -254,12 +290,13 @@
       transition: width 0.25s ease;
     }
 
+    /* SECTION BOX */
     .section-box {
       margin-top: 16px;
       padding: 16px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: rgba(248, 250, 252, 0.78);
+      background: rgba(248, 250, 252, 0.8);
     }
     .section-box-title {
       font-size: 13.5px;
@@ -269,18 +306,16 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
-    .section-box-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
+    .section-box-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
 
+    /* BUTTONS */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       padding: 9px 14px;
       border-radius: var(--radius-sm);
       font-size: 13px;
@@ -288,16 +323,20 @@
       border: 1px solid transparent;
       cursor: pointer;
       transition: all 0.15s ease;
+      font-family: inherit;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover:not(:disabled) { background: #b45309; }
     .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
     .btn-secondary:hover:not(:disabled) { background: #f8fafc; }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(225,29,72,0.2); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(225,29,72,0.22); }
     .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
+    /* FORMS */
     .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .form-label { font-size: 12.5px; font-weight: 600; color: var(--text); }
     .form-input, .form-select, .form-textarea {
@@ -305,18 +344,20 @@
       padding: 9px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid #cbd5e1;
-      background: rgba(255,255,255,0.94);
+      background: rgba(255,255,255,0.95);
       color: var(--text);
       font-size: 13.5px;
+      font-family: inherit;
       outline: none;
       transition: border-color 0.15s;
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(16,185,129,0.16);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     }
     .form-textarea { min-height: 78px; resize: vertical; }
 
+    /* BADGES */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -329,16 +370,35 @@
     }
     .badge-ok { background: var(--primary-soft); color: var(--primary-hover); }
     .badge-warn { background: var(--warning-soft); color: #b45309; }
-    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(225,29,72,0.2); }
     .badge-info { background: var(--info-soft); color: var(--info); }
     .badge-muted { background: #e2e8f0; color: #475569; }
 
-    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); background: rgba(255,255,255,0.88); }
-    table { width: 100%; border-collapse: collapse; min-width: 660px; }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
+    .sls-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin: 2px 4px 2px 0;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.9);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; vertical-align: middle; }
     th { background: #f8fafc; font-weight: 700; color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.03em; }
     tr:last-child td { border-bottom: none; }
 
+    /* STEPPER */
     .stepper {
       display: flex;
       gap: 8px;
@@ -348,22 +408,24 @@
     }
     .step-btn {
       flex: 1;
-      min-width: 140px;
+      min-width: 145px;
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.78);
       color: var(--text-muted);
       font-weight: 600;
       font-size: 12.5px;
       cursor: pointer;
+      font-family: inherit;
     }
     .step-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-hover); }
     .step-num {
-      width: 22px; height: 22px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
       background: #e2e8f0;
       display: grid;
@@ -374,6 +436,7 @@
     }
     .step-btn.active .step-num { background: var(--primary); color: #fff; }
 
+    /* TRIGGER & CHECKLIST */
     .trigger-card {
       display: flex;
       align-items: flex-start;
@@ -381,7 +444,7 @@
       padding: 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.9);
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -396,43 +459,79 @@
       padding: 10px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.92);
       margin-bottom: 8px;
+      cursor: pointer;
     }
     .check-row.required-missing { border-color: rgba(225,29,72,0.45); background: rgba(225,29,72,0.04); }
     .check-row.required-done { border-color: rgba(5,150,105,0.4); background: rgba(16,185,129,0.05); }
 
+    /* LOGIN */
     .login-wrap { flex: 1; display: grid; place-items: center; padding: 20px; overflow-y: auto; }
     .login-card { width: 100%; max-width: 420px; padding: 28px; border-radius: 20px; }
     .tab-switch {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
-      border-radius: 12px; background: #e2e8f0; margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      margin-bottom: 18px;
     }
     .tab-btn {
-      padding: 8px; border: none; border-radius: 9px; background: transparent;
-      font-weight: 700; font-size: 12.5px; color: var(--text-muted); cursor: pointer;
+      padding: 8px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
     }
     .tab-btn.active { background: #fff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
     .quick-login-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #cbd5e1; }
 
+    /* MODAL & TOAST */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;
-      padding: 16px; z-index: 1000001;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
     }
     .modal-box {
-      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
-      padding: 22px; border-radius: 18px; background: #fff;
-      box-shadow: 0 24px 48px rgba(15,23,42,0.2);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 24px 48px rgba(15,23,42,0.22);
     }
 
     #toast-container {
-      position: fixed; top: 16px; right: 16px; z-index: 1000005;
-      display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
     }
     .toast {
-      padding: 11px 14px; border-radius: 12px; background: #0f172a;
-      color: #fff; font-size: 13px; font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
       box-shadow: 0 10px 25px rgba(15,23,42,0.2);
     }
     .toast.success { background: #065f46; }
@@ -440,34 +539,23 @@
 
     .hidden { display: none !important; }
     .empty-state {
-      text-align: center; padding: 36px 20px; color: var(--text-muted);
-      border: 1px dashed #cbd5e1; border-radius: var(--radius);
+      text-align: center;
+      padding: 32px 18px;
+      color: var(--text-muted);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
       background: rgba(255,255,255,0.65);
     }
 
-    .sls-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
-      background: #e2e8f0; color: #0f172a; margin: 2px 4px 2px 0;
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
-    @media (max-width: 1024px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 768px) {
       .app-shell { flex-direction: column; }
       .sidebar { display: none; }
       .mobile-header { display: flex; }
-  
-    .mobile-header {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: rgba(255,255,255,0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-    .bottom-nav { display: flex; }
+      .bottom-nav { display: flex; }
       .main-content { padding: 14px 14px 92px; }
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .page-title { font-size: 18px; }
@@ -477,12 +565,13 @@
 </head>
 <body>
   <div id="app-root">
-    <div id="preview-banner" class="hidden">
-      <div><span class="preview-pill">MODE PREVIEW AKTIF</span> &nbsp;Data berjalan di memori lokal browser (tanpa Supabase).</div>
-      <span class="hide-mobile">Ubah <code>IS_PREVIEW = false</code> saat deploy</span>
+    <!-- BANNER MODE PREVIEW -->
+    <div id="preview-banner">
+      <div><span class="preview-pill">MODE PREVIEW AKTIF</span> &nbsp;Data berjalan di memori lokal browser</div>
+      <span class="hide-mobile" style="opacity:0.85;">100% Offline-Safe</span>
     </div>
 
-    <!-- LOGIN VIEW -->
+    <!-- LOGIN VIEW (HYBRID AUTH) -->
     <div id="login-view" class="login-wrap">
       <div class="login-card glass">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
@@ -496,40 +585,40 @@
         </div>
 
         <div class="tab-switch">
-          <button type="button" class="tab-btn active" id="tab-login-tim" onclick="window.setLoginTab('tim')">Petugas / Tim Sosial</button>
-          <button type="button" class="tab-btn" id="tab-login-admin" onclick="window.setLoginTab('admin')">Admin</button>
+          <button type="button" class="tab-btn active" id="tab-login-tim" onclick="setLoginTab('tim')">Petugas / Tim Sosial</button>
+          <button type="button" class="tab-btn" id="tab-login-admin" onclick="setLoginTab('admin')">Admin</button>
         </div>
 
-        <form id="form-login-tim" onsubmit="window.handleLoginTim(event)">
+        <form id="form-login-tim" onsubmit="handleLoginTim(event)">
           <div class="form-group">
             <label class="form-label">Username / ID Petugas</label>
-            <input type="text" class="form-input" id="login-username" placeholder="Contoh: petugas01" required />
+            <input type="text" class="form-input" id="login-username" placeholder="petugas01 / petugas02 / sosial01" required />
           </div>
           <div class="form-group">
             <label class="form-label">Password</label>
-            <input type="password" class="form-input" id="login-password-tim" placeholder="Masukkan password" required />
+            <input type="password" class="form-input" id="login-password-tim" placeholder="Password (default: 123456)" required />
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Masuk sebagai Tim</button>
         </form>
 
-        <form id="form-login-admin" class="hidden" onsubmit="window.handleLoginAdmin(event)">
+        <form id="form-login-admin" class="hidden" onsubmit="handleLoginAdmin(event)">
           <div class="form-group">
             <label class="form-label">Email Admin</label>
-            <input type="email" class="form-input" id="login-email-admin" placeholder="admin@instansi.go.id" required />
+            <input type="email" class="form-input" id="login-email-admin" placeholder="admin@susenas.go.id" required />
           </div>
           <div class="form-group">
             <label class="form-label">Password Admin</label>
-            <input type="password" class="form-input" id="login-password-admin" placeholder="Masukkan password" required />
+            <input type="password" class="form-input" id="login-password-admin" placeholder="Password (default: 123456)" required />
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Masuk sebagai Admin</button>
         </form>
 
-        <div id="preview-quick-login" class="quick-login-box hidden">
-          <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">Pintasan Uji Coba (Mode Preview):</div>
+        <div class="quick-login-box">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">Pintasan Uji Coba Cepat:</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.quickLogin('petugas')">Petugas (2 SLS)</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.quickLogin('tim_sosial')">Tim Sosial</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.quickLogin('admin')">Admin</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('petugas')">Petugas (2 SLS)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('tim_sosial')">Tim Sosial</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="quickLogin('admin')">Admin</button>
           </div>
         </div>
       </div>
@@ -537,6 +626,7 @@
 
     <!-- MAIN APP SHELL -->
     <div id="app-shell" class="app-shell hidden">
+      <!-- DESKTOP SIDEBAR -->
       <aside class="sidebar">
         <div class="brand">
           <div class="brand-icon">
@@ -552,23 +642,28 @@
           <div class="user-name" id="sidebar-user-name">-</div>
           <div class="user-role" id="sidebar-user-role">-</div>
           <div id="sidebar-user-sls" style="margin-top:6px;font-size:11px;color:var(--text-muted);"></div>
-          <button type="button" class="btn btn-secondary btn-sm" style="width:100%;margin-top:10px;" onclick="window.handleLogout()">Keluar</button>
+          <button type="button" class="btn btn-danger btn-sm" style="width:100%;margin-top:10px;" onclick="openLogoutModal()">Keluar</button>
         </div>
       </aside>
 
+      <!-- MOBILE TOP HEADER -->
       <div class="mobile-header">
-        <div style="display:flex;align-items:center;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
           <div class="brand-icon" style="width:30px;height:30px;border-radius:8px;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </div>
-          <div>
+          <div style="min-width:0;">
             <div style="font-weight:800;font-size:13.5px;line-height:1.1;">SusenasVal 2027</div>
-            <div id="mobile-user-info" style="font-size:11px;color:var(--text-muted);">-</div>
+            <div id="mobile-user-info" style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">-</div>
           </div>
         </div>
-        <button type="button" class="btn btn-danger btn-sm" onclick="window.handleLogout()">Keluar</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="openLogoutModal()">Keluar</button>
       </div>
+
+      <!-- MAIN CONTENT -->
       <main class="main-content" id="main-content"></main>
+
+      <!-- MOBILE BOTTOM NAV -->
       <nav class="bottom-nav" id="bottom-nav"></nav>
     </div>
 
@@ -576,30 +671,9 @@
     <div id="toast-container"></div>
   </div>
 
-  <script type="module">
+  <script>
     // =========================================================================
-    // KONFIGURASI APLIKASI (SAKLAR DEPLOYMENT)
-    // =========================================================================
-    const IS_PREVIEW = true; // Ubah ke false saat deploy ke Supabase
-    const SUPABASE_URL = "URL_SUPABASE_ANDA";
-    const SUPABASE_ANON_KEY = "ANON_KEY_ANDA";
-
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-
-    if ('serviceWorker' in navigator) {
-      const swCode = `
-        self.addEventListener('install', (e) => self.skipWaiting());
-        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-        self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
-      `;
-      const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
-      navigator.serviceWorker.register(swUrl).catch(() => {});
-    }
-
-    const supabase = !IS_PREVIEW ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
-    // =========================================================================
-    // MASTER ATURAN VALIDASI SILANG (KOR -> KP)
+    // MASTER ATURAN VALIDASI SILANG (9 PEMICU KOR -> KP)
     // =========================================================================
     const KOR_TRIGGERS = [
       {
@@ -709,55 +783,55 @@
     const TARGET_RT_PER_SLS = 10;
 
     // =========================================================================
-    // STATE APLIKASI
+    // STATE APLIKASI & DATA DUMMY AWAL
     // =========================================================================
-    let state = {
+    const state = {
       currentUser: null,
       activeMenu: 'dashboard',
       activeStep: 1,
       editingSampelId: null,
       draft: null,
-      timUsers: [],
-      sampelList: [],
-      reviewNotes: [],
+      garisKemiskinan: 550000, // Default Rp 550.000 / kapita / bulan
       filterStatus: 'semua',
       filterSls: 'semua',
-      searchQuery: ''
-    };
-
-    function parseSlsList(val) {
-      if (Array.isArray(val)) return val.map(x => String(x).trim()).filter(Boolean);
-      if (typeof val === 'string') return val.split(',').map(x => x.trim()).filter(Boolean);
-      return [];
-    }
-
-    function initPreviewData() {
-      if (!IS_PREVIEW) return;
-      state.timUsers = [
+      searchQuery: '',
+      timUsers: [
         {
-          id: 'u-1', username: 'petugas01', password_hash: '123456',
-          nama_lengkap: 'Budi Santoso', role: 'petugas',
-          wilayah_tugas: 'Kec. Soko', nks_sls_tugas: ['NKS 0101', 'NKS 0102'],
+          id: 'u-1',
+          username: 'petugas01',
+          password_hash: '123456',
+          nama_lengkap: 'Budi Santoso',
+          role: 'petugas',
+          wilayah_tugas: 'Kec. Soko',
+          nks_sls_tugas: ['NKS 0101', 'NKS 0102'],
           is_active: true
         },
         {
-          id: 'u-2', username: 'petugas02', password_hash: '123456',
-          nama_lengkap: 'Siti Aminah', role: 'petugas',
-          wilayah_tugas: 'Kec. Rengel', nks_sls_tugas: ['NKS 0201'],
+          id: 'u-2',
+          username: 'petugas02',
+          password_hash: '123456',
+          nama_lengkap: 'Siti Aminah',
+          role: 'petugas',
+          wilayah_tugas: 'Kec. Rengel',
+          nks_sls_tugas: ['NKS 0201'],
           is_active: true
         },
         {
-          id: 'u-3', username: 'sosial01', password_hash: '123456',
-          nama_lengkap: 'Rina Wijaya', role: 'tim_sosial',
-          wilayah_tugas: 'Kab. Tuban', nks_sls_tugas: [],
+          id: 'u-3',
+          username: 'sosial01',
+          password_hash: '123456',
+          nama_lengkap: 'Rina Wijaya',
+          role: 'tim_sosial',
+          wilayah_tugas: 'Kab. Bojonegoro',
+          nks_sls_tugas: [],
           is_active: true
         }
-      ];
-      state.sampelList = [
+      ],
+      sampelList: [
         {
           id: 's-1',
           kode_nks_sls: 'NKS 0101',
-          kode_sampel: '3523-0101-01',
+          kode_sampel: '3522-0101-01',
           no_urut_bangunan: '012',
           no_sampel_rt: '01',
           nama_krt: 'Hendra Kurniawan',
@@ -779,18 +853,17 @@
           },
           rekap: {
             makanan_mingguan_total: 420000,
-            makanan_bulanan_rata: Math.round(420000 * 30 / 7),
+            makanan_bulanan_rata: 1800000,
             nonmakanan_bulanan: 950000,
             nonmakanan_tahunan: 3600000,
-            nonmakanan_bulanan_rata: Math.round(950000 + 3600000 / 12),
-            total_pengeluaran_bulanan: Math.round(420000 * 30 / 7) + Math.round(950000 + 3600000 / 12)
-          },
-          updated_at: new Date().toISOString()
+            nonmakanan_bulanan_rata: 1250000,
+            total_pengeluaran_bulanan: 3050000
+          }
         },
         {
           id: 's-2',
           kode_nks_sls: 'NKS 0101',
-          kode_sampel: '3523-0101-02',
+          kode_sampel: '3522-0101-02',
           no_urut_bangunan: '015',
           no_sampel_rt: '02',
           nama_krt: 'Supriyanto',
@@ -812,27 +885,75 @@
           },
           rekap: {
             makanan_mingguan_total: 315000,
-            makanan_bulanan_rata: Math.round(315000 * 30 / 7),
+            makanan_bulanan_rata: 1350000,
             nonmakanan_bulanan: 600000,
             nonmakanan_tahunan: 1200000,
             nonmakanan_bulanan_rata: 700000,
-            total_pengeluaran_bulanan: Math.round(315000 * 30 / 7) + 700000
-          },
-          updated_at: new Date().toISOString()
-        }
-      ];
-      state.reviewNotes = [
+            total_pengeluaran_bulanan: 2050000
+          }
+        },
         {
-          id: 'n-1', sampel_id: 's-1', penulis_role: 'tim_sosial', penulis_nama: 'Rina Wijaya',
-          catatan: 'R.266 (Biaya Internet) dan R.336 (STNK) belum tercentang di Blok IV.2.',
-          status_tindak_lanjut: 'open', created_at: new Date().toISOString()
+          id: 's-3',
+          kode_nks_sls: 'NKS 0102',
+          kode_sampel: '3522-0102-01',
+          no_urut_bangunan: '004',
+          no_sampel_rt: '01',
+          nama_krt: 'Slamet Riyadi',
+          klasifikasi_desa: 'Perdesaan',
+          kode_wilayah: 'Kec. Soko',
+          petugas_id: 'u-1',
+          petugas_nama: 'Budi Santoso',
+          status_validasi: 'perlu_dicek',
+          jml_art_total: 5,
+          jml_art_balita: 1,
+          jml_art_5plus: 4,
+          jml_art_10plus: 3,
+          jumlah_komoditas_iv1: 24,
+          jumlah_komoditas_iv2: 14,
+          triggers: ['balita', 'utilitas', 'harian_lain'],
+          checklist: {
+            'R.82': false, 'R.79-81': true, 'R.185': false, 'R.275': true, 'R.288': false, 'R.310': true, 'R.328': false,
+            'R.212-213': true, 'R.233-234': true, 'R.252-261': true, 'R.269': true, 'R.272': true
+          },
+          rekap: {
+            makanan_mingguan_total: 350000,
+            makanan_bulanan_rata: 1500000,
+            nonmakanan_bulanan: 500000,
+            nonmakanan_tahunan: 1200000,
+            nonmakanan_bulanan_rata: 600000,
+            total_pengeluaran_bulanan: 2100000
+          }
         }
-      ];
-    }
+      ],
+      reviewNotes: [
+        {
+          id: 'n-1',
+          sampel_id: 's-1',
+          penulis_role: 'tim_sosial',
+          penulis_nama: 'Rina Wijaya',
+          catatan: 'R.266 (Biaya Internet) dan R.336 (STNK) belum tercentang di Blok IV.2.',
+          status_tindak_lanjut: 'open'
+        }
+      ]
+    };
 
     // =========================================================================
-    // HELPER & TOAST
+    // HELPER UMUM & GARIS KEMISKINAN (GK)
     // =========================================================================
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function formatRp(num) {
+      return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function parseSlsList(val) {
+      if (Array.isArray(val)) return val.map(x => String(x).trim()).filter(Boolean);
+      if (typeof val === 'string') return val.split(',').map(x => x.trim()).filter(Boolean);
+      return [];
+    }
+
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -842,8 +963,23 @@
       setTimeout(() => el.remove(), 3200);
     }
 
-    function formatRp(num) {
-      return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+    function getGK() {
+      return Number(state.garisKemiskinan) || 550000;
+    }
+
+    function evalKesejahteraan(totalBulanan, jmlArtTotal) {
+      const art = Math.max(1, Number(jmlArtTotal) || 1);
+      const total = Number(totalBulanan) || 0;
+      const perKapita = Math.round(total / art);
+      const gk = getGK();
+      return { perKapita, gk, art, isSejahtera: perKapita >= gk };
+    }
+
+    function welfareBadge(totalBulanan, jmlArtTotal) {
+      const { isSejahtera } = evalKesejahteraan(totalBulanan, jmlArtTotal);
+      return isSejahtera
+        ? '<span class="badge badge-ok">✓ Sejahtera</span>'
+        : '<span class="badge badge-danger">⚠ Tidak Sejahtera</span>';
     }
 
     function statusBadge(status) {
@@ -851,10 +987,9 @@
         lengkap: '<span class="badge badge-ok">Lengkap</span>',
         disetujui: '<span class="badge badge-ok">Disetujui</span>',
         perlu_dicek: '<span class="badge badge-warn">Perlu Dicek</span>',
-        revisi: '<span class="badge badge-danger">Revisi</span>',
-        draft: '<span class="badge badge-muted">Draft</span>'
+        revisi: '<span class="badge badge-danger">Revisi</span>'
       };
-      return map[status] || `<span class="badge badge-muted">${status}</span>`;
+      return map[status] || `<span class="badge badge-muted">${esc(status)}</span>`;
     }
 
     function getRequiredItems(triggers = []) {
@@ -884,22 +1019,19 @@
 
     function emptyDraft(presetSls = '') {
       const assigned = getUserAssignedSls();
-      const defaultSls = presetSls || assigned[0] || '';
       return {
         id: null,
-        kode_nks_sls: defaultSls,
+        kode_nks_sls: presetSls || assigned[0] || '',
         kode_sampel: '',
         no_urut_bangunan: '',
         no_sampel_rt: '01',
         nama_krt: '',
         klasifikasi_desa: 'Perdesaan',
         kode_wilayah: state.currentUser?.wilayah_tugas || '',
-        // Ringkasan Halaman Depan KOR (Blok III)
-        jml_art_total: 0,
+        jml_art_total: 1,
         jml_art_balita: 0,
-        jml_art_5plus: 0,
-        jml_art_10plus: 0,
-        // Ringkasan Halaman Depan KP (Blok III)
+        jml_art_5plus: 1,
+        jml_art_10plus: 1,
         jumlah_komoditas_iv1: 0,
         jumlah_komoditas_iv2: 0,
         triggers: ['utilitas', 'harian_lain'],
@@ -915,139 +1047,116 @@
       };
     }
 
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
     // =========================================================================
-    // LOGIN & LOGOUT (HYBRID AUTH)
+    // LOGIN & LOGOUT
     // =========================================================================
-    window.setLoginTab = function(tab) {
+    function setLoginTab(tab) {
       document.getElementById('tab-login-tim').classList.toggle('active', tab === 'tim');
       document.getElementById('tab-login-admin').classList.toggle('active', tab === 'admin');
       document.getElementById('form-login-tim').classList.toggle('hidden', tab !== 'tim');
       document.getElementById('form-login-admin').classList.toggle('hidden', tab !== 'admin');
-    };
+    }
 
-    window.quickLogin = function(role) {
-      if (!IS_PREVIEW) return;
+    function quickLogin(role) {
       if (role === 'admin') {
-        state.currentUser = { id: 'admin-1', username: 'admin', nama_lengkap: 'Administrator', role: 'admin', wilayah_tugas: 'Semua Wilayah', nks_sls_tugas: [] };
+        state.currentUser = { id: 'admin-1', username: 'admin@susenas.go.id', nama_lengkap: 'Administrator', role: 'admin', wilayah_tugas: 'Semua Wilayah', nks_sls_tugas: [] };
       } else if (role === 'tim_sosial') {
         state.currentUser = { ...state.timUsers.find(u => u.role === 'tim_sosial') };
       } else {
         state.currentUser = { ...state.timUsers.find(u => u.role === 'petugas') };
       }
       enterApp();
-    };
+    }
 
-    window.handleLoginTim = async function(e) {
+    function handleLoginTim(e) {
       e.preventDefault();
       const username = document.getElementById('login-username').value.trim();
       const password = document.getElementById('login-password-tim').value;
-
-      if (IS_PREVIEW) {
-        const found = state.timUsers.find(u => u.username === username && u.password_hash === password && u.is_active);
-        if (!found) return showToast('Username/password salah (Preview: petugas01 / petugas02 / sosial01, pass: 123456)', 'error');
-        state.currentUser = { ...found };
-        return enterApp();
+      const found = state.timUsers.find(u => u.username === username && u.password_hash === password && u.is_active);
+      if (!found) {
+        return showToast('Username/password salah. Gunakan petugas01, petugas02, atau sosial01 (pass: 123456).', 'error');
       }
+      state.currentUser = { ...found };
+      enterApp();
+    }
 
-      try {
-        const { data, error } = await supabase
-          .from('tim_pengguna')
-          .select('id, username, nama_lengkap, role, wilayah_tugas, nks_sls_tugas, is_active')
-          .eq('username', username)
-          .eq('password_hash', password)
-          .eq('is_active', true)
-          .single();
-        if (error || !data) throw new Error('Username atau password salah / akun nonaktif.');
-        state.currentUser = data;
-        localStorage.setItem('susenasval_tim_user', JSON.stringify(data));
-        await loadDataFromSupabase();
-        enterApp();
-      } catch (err) {
-        showToast(err.message || 'Gagal masuk.', 'error');
-      }
-    };
-
-    window.handleLoginAdmin = async function(e) {
+    function handleLoginAdmin(e) {
       e.preventDefault();
       const email = document.getElementById('login-email-admin').value.trim();
       const password = document.getElementById('login-password-admin').value;
-      if (IS_PREVIEW) {
-        state.currentUser = { id: 'admin-1', username: email, nama_lengkap: 'Administrator', role: 'admin', wilayah_tugas: 'Semua Wilayah', nks_sls_tugas: [] };
-        return enterApp();
+      if (password !== '123456') {
+        return showToast('Password Admin salah (default: 123456).', 'error');
       }
-      try {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        state.currentUser = {
-          id: data.user.id, username: data.user.email,
-          nama_lengkap: data.user.email.split('@')[0], role: 'admin',
-          wilayah_tugas: 'Semua Wilayah', nks_sls_tugas: []
-        };
-        await loadDataFromSupabase();
-        enterApp();
-      } catch (err) {
-        showToast(err.message || 'Login Admin gagal.', 'error');
-      }
-    };
+      state.currentUser = { id: 'admin-1', username: email, nama_lengkap: 'Administrator', role: 'admin', wilayah_tugas: 'Semua Wilayah', nks_sls_tugas: [] };
+      enterApp();
+    }
 
-    window.handleLogout = function() {
+    function openLogoutModal() {
       document.getElementById('modal-root').innerHTML = `
-        <div class="modal-backdrop" onclick="if(event.target===this) window.closeModal()">
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
           <div class="modal-box" style="max-width:380px;">
             <h3 style="font-size:16px;font-weight:800;margin-bottom:8px;">Konfirmasi Keluar</h3>
-            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Apakah Anda yakin ingin keluar dari sesi <strong>${state.currentUser?.nama_lengkap || ''}</strong>?</p>
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px;">Apakah Anda yakin ingin keluar dari sesi <strong>${esc(state.currentUser?.nama_lengkap || '')}</strong>?</p>
             <div style="display:flex;justify-content:flex-end;gap:8px;">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="window.closeModal()">Batal</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="window.confirmLogout()">Ya, Keluar</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Batal</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="confirmLogout()">Ya, Keluar</button>
             </div>
           </div>
         </div>
       `;
-    };
+    }
 
-    window.confirmLogout = async function() {
-      window.closeModal();
-      if (!IS_PREVIEW) {
-        if (state.currentUser?.role === 'admin') await supabase.auth.signOut().catch(() => {});
-        localStorage.removeItem('susenasval_tim_user');
-      }
+    function confirmLogout() {
+      closeModal();
       state.currentUser = null;
       state.draft = null;
+      state.editingSampelId = null;
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
       showToast('Berhasil keluar dari akun.', 'info');
-    };
-
-    async function loadDataFromSupabase() {
-      if (IS_PREVIEW) return;
-      try {
-        const [sampelRes, usersRes, notesRes] = await Promise.all([
-          supabase.from('sampel_susenas').select('*, tim_pengguna:petugas_id(nama_lengkap), screening_kor(*), checklist_kp(*), rekap_blok_iv3(*)').order('updated_at', { ascending: false }),
-          supabase.from('tim_pengguna').select('id, username, nama_lengkap, role, wilayah_tugas, nks_sls_tugas, is_active, created_at').order('created_at', { ascending: false }),
-          supabase.from('catatan_review').select('*').order('created_at', { ascending: false })
-        ]);
-        if (usersRes.data) state.timUsers = usersRes.data;
-        if (notesRes.data) state.reviewNotes = notesRes.data;
-        if (sampelRes.data) {
-          state.sampelList = sampelRes.data.map(row => {
-            const triggers = (row.screening_kor || []).map(s => s.pemicu_kode);
-            const checklist = {};
-            (row.checklist_kp || []).forEach(c => { checklist[c.kode_item] = !!c.is_terisi; });
-            const rkp = (row.rekap_blok_iv3 && row.rekap_blok_iv3[0]) || {
-              makanan_mingguan_total: 0, makanan_bulanan_rata: 0,
-              nonmakanan_bulanan: 0, nonmakanan_tahunan: 0, nonmakanan_bulanan_rata: 0,
-              total_pengeluaran_bulanan: 0
-            };
-            return { ...row, petugas_nama: row.tim_pengguna?.nama_lengkap || '-', triggers, checklist, rekap: rkp };
-          });
-        }
-      } catch (err) {
-        showToast('Gagal memuat data Supabase: ' + err.message, 'error');
-      }
     }
 
     // =========================================================================
-    // NAVIGASI
+    // MODAL ATUR GARIS KEMISKINAN (TIM SOSIAL & ADMIN)
+    // =========================================================================
+    function openGKModal() {
+      const role = state.currentUser?.role;
+      if (role !== 'tim_sosial' && role !== 'admin') {
+        return showToast('Hanya Tim Sosial atau Admin yang dapat mengubah Garis Kemiskinan.', 'error');
+      }
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-box" style="max-width:440px;">
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">Atur Garis Kemiskinan (GK)</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;">Ambang pengeluaran per kapita / bulan. Rumah tangga dengan pengeluaran per kapita &lt; GK otomatis ditandai <strong>⚠ Tidak Sejahtera</strong> di semua role termasuk Petugas.</p>
+            <div class="form-group">
+              <label class="form-label">Nominal Garis Kemiskinan (Rp / kapita / bulan)</label>
+              <input type="number" id="in-gk-value" class="form-input" min="1000" step="1000" value="${getGK()}" style="font-weight:700;font-size:15px;" />
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Batal</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveGK()">Simpan GK</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveGK() {
+      const val = Number(document.getElementById('in-gk-value')?.value) || 0;
+      if (val <= 0) return showToast('Nominal GK harus lebih dari Rp 0.', 'error');
+      state.garisKemiskinan = val;
+      closeModal();
+      showToast(`Garis Kemiskinan diperbarui menjadi ${formatRp(val)} / kapita / bulan.`, 'success');
+      renderMain();
+    }
+
+    // =========================================================================
+    // NAVIGASI & SHELL
     // =========================================================================
     function getMenus() {
       const role = state.currentUser?.role;
@@ -1071,35 +1180,34 @@
       document.getElementById('app-shell').classList.remove('hidden');
       document.getElementById('sidebar-user-name').textContent = state.currentUser.nama_lengkap;
       document.getElementById('sidebar-user-role').textContent = state.currentUser.role.replace('_', ' ');
-      const mInfo = document.getElementById('mobile-user-info');
-      if (mInfo) mInfo.textContent = `${state.currentUser.nama_lengkap} (${state.currentUser.role.replace('_', ' ')})`;
+      document.getElementById('mobile-user-info').textContent = `${state.currentUser.nama_lengkap} (${state.currentUser.role.replace('_', ' ')})`;
       const slsArr = parseSlsList(state.currentUser.nks_sls_tugas);
       document.getElementById('sidebar-user-sls').innerHTML = slsArr.length
-        ? `Tugas: ${slsArr.map(s => `<span class="sls-chip">${s}</span>`).join('')}`
-        : `Wilayah: ${state.currentUser.wilayah_tugas || '-'}`;
+        ? `Tugas: ${slsArr.map(s => `<span class="sls-chip">${esc(s)}</span>`).join('')}`
+        : `Wilayah: ${esc(state.currentUser.wilayah_tugas || '-')}`;
       state.activeMenu = 'dashboard';
       state.draft = emptyDraft();
       renderNav();
       renderMain();
     }
 
-    window.navigate = function(menuId) {
+    function navigate(menuId) {
       state.activeMenu = menuId;
       if (menuId === 'validasi' && !state.draft) state.draft = emptyDraft();
       renderNav();
       renderMain();
-    };
+    }
 
     function renderNav() {
       const menus = getMenus();
       document.getElementById('sidebar-nav').innerHTML = menus.map(m => `
-        <button type="button" class="nav-item ${state.activeMenu === m.id ? 'active' : ''}" onclick="window.navigate('${m.id}')">
+        <button type="button" class="nav-item ${state.activeMenu === m.id ? 'active' : ''}" onclick="navigate('${m.id}')">
           ${m.icon}<span>${m.label}</span>
           ${m.badge ? `<span class="nav-badge">${m.badge}</span>` : ''}
         </button>
       `).join('');
       document.getElementById('bottom-nav').innerHTML = menus.map(m => `
-        <button type="button" class="bnav-item ${state.activeMenu === m.id ? 'active' : ''}" onclick="window.navigate('${m.id}')">
+        <button type="button" class="bnav-item ${state.activeMenu === m.id ? 'active' : ''}" onclick="navigate('${m.id}')">
           ${m.icon}<span>${m.label.split(' ')[0]}</span>
         </button>
       `).join('');
@@ -1115,10 +1223,12 @@
     }
 
     // =========================================================================
-    // VIEW: DASHBOARD (PROGRES PER SLS/NKS - 10 RT/SLS)
+    // VIEW: BERANDA (KPI, BANNER GK, PROGRES PER SLS, TABEL TERBARU)
     // =========================================================================
     function viewDashboard() {
-      const isPetugas = state.currentUser?.role === 'petugas';
+      const role = state.currentUser?.role;
+      const isPetugas = role === 'petugas';
+      const canEditGK = role === 'tim_sosial' || role === 'admin';
       const mySls = getUserAssignedSls();
       const visibleSampel = isPetugas && mySls.length
         ? state.sampelList.filter(s => mySls.includes(s.kode_nks_sls))
@@ -1128,6 +1238,8 @@
       const lengkap = visibleSampel.filter(s => s.status_validasi === 'lengkap' || s.status_validasi === 'disetujui').length;
       const perlu = visibleSampel.filter(s => s.status_validasi === 'perlu_dicek' || s.status_validasi === 'revisi').length;
       const targetTotal = Math.max(mySls.length * TARGET_RT_PER_SLS, total || TARGET_RT_PER_SLS);
+      const gk = getGK();
+      const tidakSejahteraCount = visibleSampel.filter(s => !evalKesejahteraan(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total).isSejahtera).length;
 
       const slsCards = mySls.map(sls => {
         const count = state.sampelList.filter(s => s.kode_nks_sls === sls).length;
@@ -1137,34 +1249,57 @@
           <div class="card glass" style="padding:14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <div>
-                <div style="font-weight:800;font-size:14.5px;">${sls}</div>
+                <div style="font-weight:800;font-size:14.5px;">${esc(sls)}</div>
                 <div style="font-size:11.5px;color:var(--text-muted);">${okCount} lengkap • ${count}/${TARGET_RT_PER_SLS} RT</div>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="window.newSampel('${sls}')">+ RT</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="newSampel('${esc(sls)}')">+ RT</button>
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
           </div>
         `;
       }).join('');
 
-      const rows = visibleSampel.slice(0, 8).map(s => `
-        <tr>
-          <td><strong>${s.kode_nks_sls || '-'}</strong> / RT <strong>${s.no_sampel_rt || '-'}</strong><br><span style="font-size:11.5px;color:var(--text-muted);">${s.kode_sampel || '-'}</span></td>
-          <td>${s.nama_krt}</td>
-          <td>${s.jml_art_total || 0} ART <span style="font-size:11px;color:var(--text-muted);">(${s.jml_art_balita || 0} balita)</span></td>
-          <td>IV.1: <strong>${s.jumlah_komoditas_iv1 || 0}</strong> • IV.2: <strong>${s.jumlah_komoditas_iv2 || 0}</strong></td>
-          <td>${statusBadge(s.status_validasi)}</td>
-          <td><button type="button" class="btn btn-secondary btn-sm" onclick="window.editSampel('${s.id}')">Buka</button></td>
-        </tr>
-      `).join('');
+      const rows = visibleSampel.slice(0, 10).map(s => {
+        const wf = evalKesejahteraan(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total);
+        return `
+          <tr>
+            <td><strong>${esc(s.kode_nks_sls)}</strong> / RT <strong>${esc(s.no_sampel_rt)}</strong><br><span style="font-size:11.5px;color:var(--text-muted);">${esc(s.kode_sampel || '-')}</span></td>
+            <td><strong>${esc(s.nama_krt)}</strong><br><span style="font-size:11.5px;color:var(--text-muted);">${s.jml_art_total} ART (${s.jml_art_balita} balita)</span></td>
+            <td>IV.1: <strong>${s.jumlah_komoditas_iv1 || 0}</strong> • IV.2: <strong>${s.jumlah_komoditas_iv2 || 0}</strong></td>
+            <td><strong>${formatRp(s.rekap?.total_pengeluaran_bulanan)}</strong><br><span style="font-size:11.5px;color:var(--text-muted);">${formatRp(wf.perKapita)} / kapita</span></td>
+            <td>${welfareBadge(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total)}</td>
+            <td>${statusBadge(s.status_validasi)}</td>
+            <td><button type="button" class="btn btn-secondary btn-sm" onclick="editSampel('${s.id}')">Buka</button></td>
+          </tr>
+        `;
+      }).join('');
 
       return `
         <div class="topbar">
           <div>
             <h1 class="page-title">Beranda Validasi Susenas</h1>
-            <p class="page-desc">Target pendataan <strong>${TARGET_RT_PER_SLS} Rumah Tangga</strong> per SLS/NKS dengan ceklis silang VSEN27.K → VSEN27.KP.</p>
+            <p class="page-desc">Target pendataan <strong>${TARGET_RT_PER_SLS} Rumah Tangga</strong> per SLS/NKS • ${esc(state.currentUser.nama_lengkap)}.</p>
           </div>
-          <button type="button" class="btn btn-primary" onclick="window.newSampel()">+ Tambah Sampel RT</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${canEditGK ? `<button type="button" class="btn btn-amber" onclick="openGKModal()">Atur GK</button>` : ''}
+            <button type="button" class="btn btn-primary" onclick="newSampel()">+ Tambah Sampel RT</button>
+          </div>
+        </div>
+
+        <!-- BANNER GARIS KEMISKINAN (TAMPIL DI SEMUA ROLE) -->
+        <div class="gk-banner ${tidakSejahteraCount > 0 ? 'warn' : 'ok'}">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="gk-icon">${tidakSejahteraCount > 0 ? '⚠' : '✓'}</div>
+            <div>
+              <div style="font-weight:800;font-size:13.5px;">Garis Kemiskinan (GK): ${formatRp(gk)} / kapita / bulan</div>
+              <div style="font-size:12.5px;margin-top:2px;">
+                ${tidakSejahteraCount > 0
+                  ? `Peringatan: Terdapat <strong>${tidakSejahteraCount} Rumah Tangga</strong> di bawah GK (<strong>⚠ Tidak Sejahtera</strong>). Mohon periksa kembali kelengkapan isian konsumsi/pengeluaran.`
+                  : 'Semua rumah tangga yang terdata berada pada kategori <strong>✓ Sejahtera</strong> (pengeluaran per kapita ≥ GK).'}
+              </div>
+            </div>
+          </div>
+          ${canEditGK ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openGKModal()">Ubah GK</button>` : ''}
         </div>
 
         <div class="grid grid-4" style="margin-bottom:16px;">
@@ -1185,8 +1320,8 @@
           </div>
           <div class="card glass">
             <div class="kpi-label">Wilayah Tugas</div>
-            <div class="kpi-value" style="font-size:18px;margin-top:8px;">${mySls.length || 0} SLS/NKS</div>
-            <div class="kpi-sub">${state.currentUser.wilayah_tugas || '-'}</div>
+            <div class="kpi-value" style="font-size:18px;margin-top:8px;">${mySls.length} SLS/NKS</div>
+            <div class="kpi-sub">${esc(state.currentUser.wilayah_tugas || '-')}</div>
           </div>
         </div>
 
@@ -1196,14 +1331,14 @@
         ` : ''}
 
         <div class="card glass">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <div style="font-weight:700;font-size:15px;">Sampel Rumah Tangga Terbaru</div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.navigate('rekap')">Lihat Semua</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+            <div style="font-weight:800;font-size:15px;">Sampel Rumah Tangga Terbaru</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('rekap')">Lihat Semua</button>
           </div>
           ${total === 0 ? `<div class="empty-state">Belum ada data sampel. Klik <strong>+ Tambah Sampel RT</strong> untuk memulai.</div>` : `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SLS / RT</th><th>Nama KRT</th><th>Ringkasan KOR</th><th>Komoditas KP</th><th>Status</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>SLS / RT</th><th>Nama KRT</th><th>Komoditas KP</th><th>Pengeluaran/Bln</th><th>Kesejahteraan</th><th>Status</th><th>Aksi</th></tr></thead>
               <tbody>${rows}</tbody>
             </table>
           </div>`}
@@ -1212,50 +1347,49 @@
     }
 
     // =========================================================================
-    // VIEW: VALIDASI SAMPEL (4 LANGKAH KOR -> KP)
+    // VIEW: VALIDASI KOR -> KP (4 LANGKAH STEPPER)
     // =========================================================================
-    window.newSampel = function(presetSls = '') {
+    function newSampel(presetSls = '') {
       state.editingSampelId = null;
       state.draft = emptyDraft(presetSls);
       state.activeStep = 1;
-      window.navigate('validasi');
-    };
+      navigate('validasi');
+    }
 
-    window.editSampel = function(id) {
+    function editSampel(id) {
       const found = state.sampelList.find(s => s.id === id);
       if (!found) return;
       state.editingSampelId = id;
       state.draft = JSON.parse(JSON.stringify(found));
       state.activeStep = 1;
-      window.navigate('validasi');
-    };
+      navigate('validasi');
+    }
 
-    window.setStep = function(step) { state.activeStep = step; renderMain(); };
+    function setStep(step) { state.activeStep = step; renderMain(); }
 
-    window.updateDraftField = function(field, val) {
+    function updateDraftField(field, val) {
       state.draft[field] = val;
-      // Sinkronisasi otomatis: jika Jml ART Balita (R.302) > 0, otomatis aktifkan trigger 'balita'
       if (field === 'jml_art_balita') {
         const hasBalita = Number(val) > 0;
         const idx = state.draft.triggers.indexOf('balita');
         if (hasBalita && idx === -1) state.draft.triggers.push('balita');
         if (!hasBalita && idx >= 0) state.draft.triggers.splice(idx, 1);
       }
-    };
+    }
 
-    window.toggleTrigger = function(kode) {
+    function toggleTrigger(kode) {
       const idx = state.draft.triggers.indexOf(kode);
       if (idx >= 0) state.draft.triggers.splice(idx, 1);
       else state.draft.triggers.push(kode);
       renderMain();
-    };
+    }
 
-    window.toggleChecklistItem = function(kodeItem) {
+    function toggleChecklistItem(kodeItem) {
       state.draft.checklist[kodeItem] = !state.draft.checklist[kodeItem];
       renderMain();
-    };
+    }
 
-    window.recalcRekap = function() {
+    function recalcRekap() {
       const mkMinggu = Number(document.getElementById('in-makanan-minggu')?.value) || 0;
       const nmBulan = Number(document.getElementById('in-nm-bulan')?.value) || 0;
       const nmTahun = Number(document.getElementById('in-nm-tahun')?.value) || 0;
@@ -1263,9 +1397,12 @@
       const nmRata = Math.round(nmBulan + nmTahun / 12);
       const total = mkBulan + nmRata;
       state.draft.rekap = {
-        makanan_mingguan_total: mkMinggu, makanan_bulanan_rata: mkBulan,
-        nonmakanan_bulanan: nmBulan, nonmakanan_tahunan: nmTahun,
-        nonmakanan_bulanan_rata: nmRata, total_pengeluaran_bulanan: total
+        makanan_mingguan_total: mkMinggu,
+        makanan_bulanan_rata: mkBulan,
+        nonmakanan_bulanan: nmBulan,
+        nonmakanan_tahunan: nmTahun,
+        nonmakanan_bulanan_rata: nmRata,
+        total_pengeluaran_bulanan: total
       };
       const outMk = document.getElementById('out-mk-bulan');
       const outNm = document.getElementById('out-nm-bulan');
@@ -1273,7 +1410,31 @@
       if (outMk) outMk.textContent = formatRp(mkBulan);
       if (outNm) outNm.textContent = formatRp(nmRata);
       if (outTot) outTot.textContent = formatRp(total);
-    };
+
+      // Update Real-time Warning GK di Langkah 4
+      const wf = evalKesejahteraan(total, state.draft.jml_art_total);
+      const wfBox = document.getElementById('out-welfare-box');
+      if (wfBox) {
+        wfBox.className = `gk-banner ${wf.isSejahtera ? 'ok' : 'warn'}`;
+        wfBox.style.marginTop = '14px';
+        wfBox.style.marginBottom = '0';
+        wfBox.innerHTML = `
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="gk-icon">${wf.isSejahtera ? '✓' : '⚠'}</div>
+            <div>
+              <div style="font-weight:800;font-size:13.5px;">Evaluasi Garis Kemiskinan (${formatRp(wf.gk)} / kapita / bulan)</div>
+              <div style="font-size:12.5px;margin-top:2px;">
+                Pengeluaran per Kapita: <strong>${formatRp(wf.perKapita)}</strong> (÷ ${wf.art} ART) —
+                ${wf.isSejahtera
+                  ? 'Memenuhi / di atas Garis Kemiskinan.'
+                  : '<strong>Peringatan:</strong> Di bawah Garis Kemiskinan! Cek kembali kelengkapan rincian konsumsi.'}
+              </div>
+            </div>
+          </div>
+          ${welfareBadge(total, state.draft.jml_art_total)}
+        `;
+      }
+    }
 
     function viewValidasi() {
       const d = state.draft || emptyDraft();
@@ -1285,10 +1446,10 @@
       let stepHtml = '';
       if (state.activeStep === 1) {
         const slsField = assignedSls.length > 0
-          ? `<select class="form-select" onchange="window.updateDraftField('kode_nks_sls', this.value)">
-               ${assignedSls.map(s => `<option value="${s}" ${d.kode_nks_sls === s ? 'selected' : ''}>${s}</option>`).join('')}
+          ? `<select class="form-select" onchange="updateDraftField('kode_nks_sls', this.value)">
+               ${assignedSls.map(s => `<option value="${esc(s)}" ${d.kode_nks_sls === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
              </select>`
-          : `<input class="form-input" value="${d.kode_nks_sls}" oninput="window.updateDraftField('kode_nks_sls', this.value)" placeholder="Contoh: NKS 0101" />`;
+          : `<input class="form-input" value="${esc(d.kode_nks_sls)}" oninput="updateDraftField('kode_nks_sls', this.value)" placeholder="Contoh: NKS 0101" />`;
 
         stepHtml = `
           <div class="grid grid-3">
@@ -1298,7 +1459,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">No. Sampel RT (01–10)</label>
-              <select class="form-select" onchange="window.updateDraftField('no_sampel_rt', this.value)">
+              <select class="form-select" onchange="updateDraftField('no_sampel_rt', this.value)">
                 ${Array.from({length: 10}, (_, i) => String(i + 1).padStart(2, '0')).map(n =>
                   `<option value="${n}" ${d.no_sampel_rt === n ? 'selected' : ''}>RT ${n}</option>`
                 ).join('')}
@@ -1306,76 +1467,68 @@
             </div>
             <div class="form-group">
               <label class="form-label">No. Urut Bangunan</label>
-              <input class="form-input" value="${d.no_urut_bangunan}" oninput="window.updateDraftField('no_urut_bangunan', this.value)" placeholder="Contoh: 012" />
+              <input class="form-input" value="${esc(d.no_urut_bangunan)}" oninput="updateDraftField('no_urut_bangunan', this.value)" placeholder="Contoh: 012" />
             </div>
           </div>
 
           <div class="grid grid-3">
             <div class="form-group">
               <label class="form-label">Kode Sampel</label>
-              <input class="form-input" value="${d.kode_sampel}" oninput="window.updateDraftField('kode_sampel', this.value)" placeholder="Contoh: 3523-0101-01" />
+              <input class="form-input" value="${esc(d.kode_sampel)}" oninput="updateDraftField('kode_sampel', this.value)" placeholder="Contoh: 3522-0101-01" />
             </div>
             <div class="form-group">
               <label class="form-label">Nama Kepala Rumah Tangga (KRT)</label>
-              <input class="form-input" value="${d.nama_krt}" oninput="window.updateDraftField('nama_krt', this.value)" placeholder="Nama lengkap KRT" />
+              <input class="form-input" value="${esc(d.nama_krt)}" oninput="updateDraftField('nama_krt', this.value)" placeholder="Nama lengkap KRT" />
             </div>
             <div class="form-group">
               <label class="form-label">Klasifikasi Desa/Kelurahan</label>
-              <select class="form-select" onchange="window.updateDraftField('klasifikasi_desa', this.value)">
+              <select class="form-select" onchange="updateDraftField('klasifikasi_desa', this.value)">
                 <option value="Perdesaan" ${d.klasifikasi_desa === 'Perdesaan' ? 'selected' : ''}>Perdesaan</option>
                 <option value="Perkotaan" ${d.klasifikasi_desa === 'Perkotaan' ? 'selected' : ''}>Perkotaan</option>
               </select>
             </div>
           </div>
 
-          <!-- RINGKASAN HALAMAN DEPAN BAWAH KOR (BLOK III) -->
           <div class="section-box">
-            <div class="section-box-title">
-              <span class="badge badge-info">VSEN27.K</span>
-              Ringkasan Kuesioner KOR (Halaman Depan Paling Bawah / Blok III)
-            </div>
-            <div class="section-box-sub">Isi jumlah Anggota Rumah Tangga (ART). Jika <strong>Balita (0–4 thn) &gt; 0</strong>, ceklis wajib Balita otomatis aktif di langkah berikutnya.</div>
+            <div class="section-box-title"><span class="badge badge-info">VSEN27.K</span> Ringkasan Kuesioner KOR (Blok III)</div>
+            <div class="section-box-sub">Jika <strong>ART Balita (0–4 thn) &gt; 0</strong>, trigger wajib Balita otomatis aktif di Langkah 2.</div>
             <div class="grid grid-4">
               <div class="form-group" style="margin-bottom:0;">
                 <label class="form-label">Jumlah ART Total (R.301)</label>
-                <input type="number" min="0" class="form-input" value="${d.jml_art_total || 0}" oninput="window.updateDraftField('jml_art_total', Number(this.value))" />
+                <input type="number" min="1" class="form-input" value="${d.jml_art_total || 0}" oninput="updateDraftField('jml_art_total', Number(this.value))" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label class="form-label">ART &lt; 5 Tahun / Balita (R.302)</label>
-                <input type="number" min="0" class="form-input" value="${d.jml_art_balita || 0}" oninput="window.updateDraftField('jml_art_balita', Number(this.value))" />
+                <input type="number" min="0" class="form-input" value="${d.jml_art_balita || 0}" oninput="updateDraftField('jml_art_balita', Number(this.value))" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label class="form-label">ART ≥ 5 Tahun (R.303)</label>
-                <input type="number" min="0" class="form-input" value="${d.jml_art_5plus || 0}" oninput="window.updateDraftField('jml_art_5plus', Number(this.value))" />
+                <input type="number" min="0" class="form-input" value="${d.jml_art_5plus || 0}" oninput="updateDraftField('jml_art_5plus', Number(this.value))" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label class="form-label">ART ≥ 10 Tahun (R.304)</label>
-                <input type="number" min="0" class="form-input" value="${d.jml_art_10plus || 0}" oninput="window.updateDraftField('jml_art_10plus', Number(this.value))" />
+                <input type="number" min="0" class="form-input" value="${d.jml_art_10plus || 0}" oninput="updateDraftField('jml_art_10plus', Number(this.value))" />
               </div>
             </div>
           </div>
 
-          <!-- RINGKASAN HALAMAN DEPAN BAWAH KP (BLOK III) -->
           <div class="section-box">
-            <div class="section-box-title">
-              <span class="badge badge-ok">VSEN27.KP</span>
-              Ringkasan Kuesioner KP (Halaman Depan Paling Bawah / Blok III)
-            </div>
-            <div class="section-box-sub">Catat jumlah komoditas makanan &amp; non-makanan sesuai isian halaman depan paling bawah kuesioner KP (otomatis tersinkron ke Langkah 3).</div>
+            <div class="section-box-title"><span class="badge badge-ok">VSEN27.KP</span> Ringkasan Kuesioner KP (Blok III)</div>
+            <div class="section-box-sub">Catat jumlah komoditas makanan &amp; non-makanan sesuai halaman depan KP.</div>
             <div class="grid grid-2">
               <div class="form-group" style="margin-bottom:0;">
                 <label class="form-label">Jumlah Komoditas Makanan (Blok IV.1)</label>
-                <input type="number" min="0" class="form-input" value="${d.jumlah_komoditas_iv1 || 0}" oninput="window.updateDraftField('jumlah_komoditas_iv1', Number(this.value))" />
+                <input type="number" min="0" class="form-input" value="${d.jumlah_komoditas_iv1 || 0}" oninput="updateDraftField('jumlah_komoditas_iv1', Number(this.value))" />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label class="form-label">Jumlah Komoditas Non-Makanan (Blok IV.2)</label>
-                <input type="number" min="0" class="form-input" value="${d.jumlah_komoditas_iv2 || 0}" oninput="window.updateDraftField('jumlah_komoditas_iv2', Number(this.value))" />
+                <input type="number" min="0" class="form-input" value="${d.jumlah_komoditas_iv2 || 0}" oninput="updateDraftField('jumlah_komoditas_iv2', Number(this.value))" />
               </div>
             </div>
           </div>
 
           <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-            <button type="button" class="btn btn-primary" onclick="window.setStep(2)">Lanjut: Screening KOR →</button>
+            <button type="button" class="btn btn-primary" onclick="setStep(2)">Lanjut: Screening KOR →</button>
           </div>
         `;
       } else if (state.activeStep === 2) {
@@ -1385,20 +1538,20 @@
             ${KOR_TRIGGERS.map(t => {
               const checked = d.triggers.includes(t.kode);
               return `
-                <label class="trigger-card ${checked ? 'checked' : ''}" onclick="event.preventDefault(); window.toggleTrigger('${t.kode}')">
+                <label class="trigger-card ${checked ? 'checked' : ''}" onclick="event.preventDefault(); toggleTrigger('${t.kode}')">
                   <input type="checkbox" ${checked ? 'checked' : ''} readonly />
                   <div>
-                    <div style="font-weight:700;font-size:13px;">${t.label}</div>
-                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Pemicu: ${t.korRef}</div>
-                    <div style="font-size:11px;color:var(--primary-hover);margin-top:3px;font-weight:600;">${t.kpItems.length} item wajib di KP</div>
+                    <div style="font-weight:700;font-size:13px;">${esc(t.label)}</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Pemicu: ${esc(t.korRef)}</div>
+                    <div style="font-size:11px;color:var(--primary-hover);margin-top:3px;font-weight:700;">${t.kpItems.length} item wajib di KP</div>
                   </div>
                 </label>
               `;
             }).join('')}
           </div>
-          <div style="display:flex;justify-content:space-between;margin-top:16px;">
-            <button type="button" class="btn btn-secondary" onclick="window.setStep(1)">← Kembali</button>
-            <button type="button" class="btn btn-primary" onclick="window.setStep(3)">Lanjut: Checklist KP (${reqItems.length} item) →</button>
+          <div style="display:flex;justify-content:space-between;margin-top:16px;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="setStep(1)">← Kembali</button>
+            <button type="button" class="btn btn-primary" onclick="setStep(3)">Lanjut: Checklist KP (${reqItems.length} item) →</button>
           </div>
         `;
       } else if (state.activeStep === 3) {
@@ -1408,65 +1561,85 @@
               <strong>Status Ceklis Wajib:</strong> ${doneCount} / ${reqItems.length} terpenuhi
               &nbsp; ${isComplete ? '<span class="badge badge-ok">Lengkap</span>' : '<span class="badge badge-warn">Perlu Dicek</span>'}
             </div>
-            <div style="display:flex;gap:8px;align-items:center;font-size:12.5px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <span class="badge badge-info">Komoditas IV.1: ${d.jumlah_komoditas_iv1 || 0}</span>
               <span class="badge badge-ok">Komoditas IV.2: ${d.jumlah_komoditas_iv2 || 0}</span>
             </div>
           </div>
-          ${reqItems.length === 0 ? `<div class="empty-state">Belum ada pemicu KOR yang dipilih. Kembali ke langkah 2 untuk memilih kondisi rumah tangga.</div>` : reqItems.map(it => {
+          ${reqItems.length === 0 ? `<div class="empty-state">Belum ada pemicu KOR yang dipilih. Kembali ke Langkah 2.</div>` : reqItems.map(it => {
             const done = !!d.checklist[it.kode];
             return `
-              <div class="check-row ${done ? 'required-done' : 'required-missing'}" style="cursor:pointer;" onclick="window.toggleChecklistItem('${it.kode}')">
+              <div class="check-row ${done ? 'required-done' : 'required-missing'}" onclick="toggleChecklistItem('${it.kode}')">
                 <div style="display:flex;align-items:center;gap:10px;">
-                  <input type="checkbox" ${done ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--primary);" onclick="event.stopPropagation(); window.toggleChecklistItem('${it.kode}')" />
+                  <input type="checkbox" ${done ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--primary);" onclick="event.stopPropagation(); toggleChecklistItem('${it.kode}')" />
                   <div>
-                    <div style="font-weight:700;font-size:13px;">${it.kode} — ${it.nama}</div>
-                    <div style="font-size:11.5px;color:var(--text-muted);">Blok ${it.blok} • Pemicu: ${it.triggerLabel}</div>
+                    <div style="font-weight:700;font-size:13px;">${esc(it.kode)} — ${esc(it.nama)}</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);">Blok ${esc(it.blok)} • Pemicu: ${esc(it.triggerLabel)}</div>
                   </div>
                 </div>
                 <span class="badge ${done ? 'badge-ok' : 'badge-danger'}">${done ? 'Terisi' : 'Wajib'}</span>
               </div>
             `;
           }).join('')}
-          <div style="display:flex;justify-content:space-between;margin-top:16px;">
-            <button type="button" class="btn btn-secondary" onclick="window.setStep(2)">← Kembali</button>
-            <button type="button" class="btn btn-primary" onclick="window.setStep(4)">Lanjut: Rekap Blok IV.3 →</button>
+          <div style="display:flex;justify-content:space-between;margin-top:16px;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="setStep(2)">← Kembali</button>
+            <button type="button" class="btn btn-primary" onclick="setStep(4)">Lanjut: Rekap Blok IV.3 →</button>
           </div>
         `;
       } else {
         const r = d.rekap || {};
+        const wf = evalKesejahteraan(r.total_pengeluaran_bulanan, d.jml_art_total);
         stepHtml = `
           <div class="grid grid-2">
-            <div class="card" style="background:rgba(248,250,252,0.9);border:1px solid var(--border);">
+            <div class="card" style="background:rgba(248,250,252,0.92);border:1px solid var(--border);">
               <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Blok IV.3.2 — Makanan</h3>
               <div class="form-group">
                 <label class="form-label">Total Seminggu Terakhir (Rp)</label>
-                <input type="number" id="in-makanan-minggu" class="form-input" value="${r.makanan_mingguan_total || 0}" oninput="window.recalcRekap()" />
+                <input type="number" id="in-makanan-minggu" class="form-input" value="${r.makanan_mingguan_total || 0}" oninput="recalcRekap()" />
               </div>
               <div style="font-size:12px;color:var(--text-muted);">Rata-rata Sebulan (<code>× 30 / 7</code>):</div>
               <div id="out-mk-bulan" style="font-size:18px;font-weight:800;color:var(--primary);margin-top:2px;">${formatRp(r.makanan_bulanan_rata)}</div>
             </div>
-            <div class="card" style="background:rgba(248,250,252,0.9);border:1px solid var(--border);">
+            <div class="card" style="background:rgba(248,250,252,0.92);border:1px solid var(--border);">
               <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Blok IV.3.3 — Non-Makanan</h3>
               <div class="form-group">
                 <label class="form-label">Total Sebulan Terakhir (Rp)</label>
-                <input type="number" id="in-nm-bulan" class="form-input" value="${r.nonmakanan_bulanan || 0}" oninput="window.recalcRekap()" />
+                <input type="number" id="in-nm-bulan" class="form-input" value="${r.nonmakanan_bulanan || 0}" oninput="recalcRekap()" />
               </div>
               <div class="form-group">
                 <label class="form-label">Total Setahun Terakhir (Rp)</label>
-                <input type="number" id="in-nm-tahun" class="form-input" value="${r.nonmakanan_tahunan || 0}" oninput="window.recalcRekap()" />
+                <input type="number" id="in-nm-tahun" class="form-input" value="${r.nonmakanan_tahunan || 0}" oninput="recalcRekap()" />
               </div>
               <div style="font-size:12px;color:var(--text-muted);">Rata-rata Sebulan (<code>Sebulan + Setahun / 12</code>):</div>
               <div id="out-nm-bulan" style="font-size:18px;font-weight:800;color:var(--primary);margin-top:2px;">${formatRp(r.nonmakanan_bulanan_rata)}</div>
             </div>
           </div>
+
           <div class="card" style="margin-top:14px;background:linear-gradient(135deg,#065f46,#059669);color:#fff;">
             <div style="font-size:12.5px;opacity:0.9;">Total Pengeluaran Rumah Tangga Sebulan (R.9)</div>
             <div id="out-total-bulan" style="font-size:26px;font-weight:800;margin-top:4px;">${formatRp(r.total_pengeluaran_bulanan)}</div>
           </div>
+
+          <!-- PERINGATAN REAL-TIME GARIS KEMISKINAN -->
+          <div id="out-welfare-box" class="gk-banner ${wf.isSejahtera ? 'ok' : 'warn'}" style="margin-top:14px;margin-bottom:0;">
+            <div style="display:flex;align-items:flex-start;gap:12px;">
+              <div class="gk-icon">${wf.isSejahtera ? '✓' : '⚠'}</div>
+              <div>
+                <div style="font-weight:800;font-size:13.5px;">Evaluasi Garis Kemiskinan (${formatRp(wf.gk)} / kapita / bulan)</div>
+                <div style="font-size:12.5px;margin-top:2px;">
+                  Pengeluaran per Kapita: <strong>${formatRp(wf.perKapita)}</strong> (÷ ${wf.art} ART) —
+                  ${wf.isSejahtera
+                    ? 'Memenuhi / di atas Garis Kemiskinan.'
+                    : '<strong>Peringatan:</strong> Di bawah Garis Kemiskinan! Cek kembali kelengkapan rincian konsumsi.'}
+                </div>
+              </div>
+            </div>
+            ${welfareBadge(r.total_pengeluaran_bulanan, d.jml_art_total)}
+          </div>
+
           <div style="display:flex;justify-content:space-between;margin-top:16px;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary" onclick="window.setStep(3)">← Kembali</button>
-            <button type="button" class="btn btn-primary" onclick="window.saveSampel()">Simpan Validasi Sampel</button>
+            <button type="button" class="btn btn-secondary" onclick="setStep(3)">← Kembali</button>
+            <button type="button" class="btn btn-primary" onclick="saveSampel()">Simpan Validasi Sampel</button>
           </div>
         `;
       }
@@ -1475,19 +1648,19 @@
         <div class="topbar">
           <div>
             <h1 class="page-title">${state.editingSampelId ? 'Edit Validasi Sampel' : 'Validasi Sampel Baru'}</h1>
-            <p class="page-desc">SLS/NKS: <strong>${d.kode_nks_sls || '-'}</strong> • RT <strong>${d.no_sampel_rt || '-'}</strong> • Ringkasan Halaman Depan KOR &amp; KP.</p>
+            <p class="page-desc">SLS/NKS: <strong>${esc(d.kode_nks_sls || '-')}</strong> • RT <strong>${esc(d.no_sampel_rt || '-')}</strong>.</p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="window.newSampel()">Reset Form</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="newSampel()">Reset Form</button>
         </div>
 
         <div class="stepper">
           ${[
-            { n: 1, label: 'Identitas & Depan KOR/KP' },
+            { n: 1, label: 'Identitas & KOR/KP' },
             { n: 2, label: 'Screening KOR' },
             { n: 3, label: 'Checklist KP' },
             { n: 4, label: 'Rekap Blok IV.3' }
           ].map(st => `
-            <button type="button" class="step-btn ${state.activeStep === st.n ? 'active' : ''}" onclick="window.setStep(${st.n})">
+            <button type="button" class="step-btn ${state.activeStep === st.n ? 'active' : ''}" onclick="setStep(${st.n})">
               <span class="step-num">${st.n}</span><span>${st.label}</span>
             </button>
           `).join('')}
@@ -1497,7 +1670,7 @@
       `;
     }
 
-    window.saveSampel = async function() {
+    function saveSampel() {
       const d = state.draft;
       if (!d.kode_nks_sls || !d.nama_krt.trim()) {
         showToast('SLS/NKS dan Nama KRT wajib diisi di Langkah 1.', 'error');
@@ -1508,113 +1681,85 @@
       const doneCount = reqItems.filter(it => d.checklist[it.kode]).length;
       const statusValidasi = (reqItems.length > 0 && doneCount === reqItems.length) ? 'lengkap' : 'perlu_dicek';
 
-      if (IS_PREVIEW) {
-        const record = {
-          ...d,
-          id: state.editingSampelId || 's-' + Date.now(),
-          petugas_id: state.currentUser.id,
-          petugas_nama: state.currentUser.nama_lengkap,
-          status_validasi: statusValidasi,
-          updated_at: new Date().toISOString()
-        };
-        if (state.editingSampelId) {
-          const idx = state.sampelList.findIndex(x => x.id === state.editingSampelId);
-          if (idx >= 0) state.sampelList[idx] = record;
-        } else {
-          state.sampelList.unshift(record);
-        }
-        showToast(`Sampel ${d.kode_nks_sls} / RT ${d.no_sampel_rt} disimpan (${statusValidasi === 'lengkap' ? 'Lengkap' : 'Perlu Dicek'}).`, 'success');
-        window.navigate('dashboard');
-        return;
+      const record = {
+        ...JSON.parse(JSON.stringify(d)),
+        id: state.editingSampelId || 's-' + Date.now(),
+        petugas_id: state.currentUser.id,
+        petugas_nama: state.currentUser.nama_lengkap,
+        status_validasi: statusValidasi
+      };
+
+      if (state.editingSampelId) {
+        const idx = state.sampelList.findIndex(x => x.id === state.editingSampelId);
+        if (idx >= 0) state.sampelList[idx] = record;
+      } else {
+        state.sampelList.unshift(record);
       }
 
-      try {
-        const payload = {
-          kode_nks_sls: d.kode_nks_sls,
-          kode_sampel: d.kode_sampel || `${d.kode_nks_sls}-RT${d.no_sampel_rt}`,
-          no_urut_bangunan: d.no_urut_bangunan,
-          no_sampel_rt: d.no_sampel_rt,
-          nama_krt: d.nama_krt,
-          klasifikasi_desa: d.klasifikasi_desa,
-          kode_wilayah: d.kode_wilayah,
-          petugas_id: state.currentUser.role === 'admin' ? null : state.currentUser.id,
-          status_validasi: statusValidasi,
-          jml_art_total: d.jml_art_total || 0,
-          jml_art_balita: d.jml_art_balita || 0,
-          jml_art_5plus: d.jml_art_5plus || 0,
-          jml_art_10plus: d.jml_art_10plus || 0,
-          jumlah_komoditas_iv1: d.jumlah_komoditas_iv1 || 0,
-          jumlah_komoditas_iv2: d.jumlah_komoditas_iv2 || 0,
-          updated_at: new Date().toISOString()
-        };
-        let sampelId = state.editingSampelId;
-        if (sampelId) {
-          const { error } = await supabase.from('sampel_susenas').update(payload).eq('id', sampelId);
-          if (error) throw error;
-          await supabase.from('screening_kor').delete().eq('sampel_id', sampelId);
-          await supabase.from('checklist_kp').delete().eq('sampel_id', sampelId);
-          await supabase.from('rekap_blok_iv3').delete().eq('sampel_id', sampelId);
-        } else {
-          const { data, error } = await supabase.from('sampel_susenas').insert(payload).select('id').single();
-          if (error) throw error;
-          sampelId = data.id;
-        }
-        if (d.triggers.length > 0) {
-          await supabase.from('screening_kor').insert(d.triggers.map(kode => {
-            const t = KOR_TRIGGERS.find(x => x.kode === kode);
-            return { sampel_id: sampelId, pemicu_kode: kode, label_pemicu: t?.label || kode, nilai_terdeteksi: true, wajib_kp_json: t?.kpItems || [] };
-          }));
-        }
-        if (reqItems.length > 0) {
-          await supabase.from('checklist_kp').insert(reqItems.map(it => ({
-            sampel_id: sampelId, blok: it.blok, kode_item: it.kode, nama_item: it.nama,
-            is_wajib: true, is_terisi: !!d.checklist[it.kode], catatan_petugas: ''
-          })));
-        }
-        await supabase.from('rekap_blok_iv3').insert({ sampel_id: sampelId, ...d.rekap });
-        await loadDataFromSupabase();
-        showToast('Sampel berhasil disimpan ke Supabase.', 'success');
-        window.navigate('dashboard');
-      } catch (err) {
-        showToast('Gagal menyimpan: ' + err.message, 'error');
-      }
-    };
+      showToast(`Sampel ${d.kode_nks_sls} / RT ${d.no_sampel_rt} disimpan.`, 'success');
+      renderNav();
+      navigate('dashboard');
+    }
 
     // =========================================================================
-    // VIEW: ANTREAN REVIEW
+    // VIEW: ANTREAN REVIEW (TIM SOSIAL & ADMIN)
     // =========================================================================
     function viewReview() {
       const list = state.sampelList.filter(s => ['perlu_dicek', 'revisi', 'lengkap'].includes(s.status_validasi));
+      const gk = getGK();
+      const belowGkCount = state.sampelList.filter(s => !evalKesejahteraan(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total).isSejahtera).length;
+
       return `
         <div class="topbar">
           <div>
             <h1 class="page-title">Antrean Review Tim Sosial</h1>
-            <p class="page-desc">Tinjau hasil validasi silang KOR–KP per SLS/NKS dan berikan catatan temuan.</p>
+            <p class="page-desc">Tinjau hasil validasi silang KOR–KP, tetapkan Garis Kemiskinan (GK), atau kirim catatan revisi.</p>
+          </div>
+          <button type="button" class="btn btn-amber" onclick="openGKModal()">Atur GK (${formatRp(gk)})</button>
+        </div>
+
+        <div class="gk-banner ${belowGkCount > 0 ? 'warn' : 'ok'}">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="gk-icon">${belowGkCount > 0 ? '⚠' : '✓'}</div>
+            <div>
+              <div style="font-weight:800;font-size:13.5px;">Garis Kemiskinan Aktif: ${formatRp(gk)} / kapita / bulan</div>
+              <div style="font-size:12.5px;margin-top:2px;">
+                ${belowGkCount > 0
+                  ? `<strong>${belowGkCount} Rumah Tangga</strong> terindikasi <strong>⚠ Tidak Sejahtera</strong> dan memunculkan peringatan di seluruh role.`
+                  : 'Semua rumah tangga berada pada kategori <strong>✓ Sejahtera</strong>.'}
+              </div>
+            </div>
           </div>
         </div>
+
         ${list.length === 0 ? `<div class="empty-state">Tidak ada sampel dalam antrean review.</div>` : `
         <div class="grid grid-2">
           ${list.map(s => {
             const notes = state.reviewNotes.filter(n => n.sampel_id === s.id);
+            const wf = evalKesejahteraan(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total);
             return `
               <div class="card glass">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
                   <div>
-                    <div style="font-weight:800;font-size:15px;">${s.kode_nks_sls || '-'} / RT ${s.no_sampel_rt || '-'} — ${s.nama_krt}</div>
-                    <div style="font-size:12px;color:var(--text-muted);">Petugas: ${s.petugas_nama} • ${s.jml_art_total || 0} ART (${s.jml_art_balita || 0} balita)</div>
+                    <div style="font-weight:800;font-size:15px;">${esc(s.kode_nks_sls)} / RT ${esc(s.no_sampel_rt)} — ${esc(s.nama_krt)}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">Petugas: ${esc(s.petugas_nama)} • ${s.jml_art_total} ART (${s.jml_art_balita} balita)</div>
                   </div>
-                  ${statusBadge(s.status_validasi)}
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                    ${statusBadge(s.status_validasi)}
+                    ${welfareBadge(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total)}
+                  </div>
                 </div>
                 <div style="font-size:12.5px;margin-bottom:10px;">
-                  Komoditas KP: <strong>IV.1 = ${s.jumlah_komoditas_iv1 || 0}</strong> | <strong>IV.2 = ${s.jumlah_komoditas_iv2 || 0}</strong> • Pengeluaran/Bln: <strong>${formatRp(s.rekap?.total_pengeluaran_bulanan)}</strong>
+                  Komoditas KP: <strong>IV.1 = ${s.jumlah_komoditas_iv1 || 0}</strong> | <strong>IV.2 = ${s.jumlah_komoditas_iv2 || 0}</strong><br>
+                  Total/Bln: <strong>${formatRp(s.rekap?.total_pengeluaran_bulanan)}</strong> • Per Kapita: <strong>${formatRp(wf.perKapita)}</strong>
                 </div>
                 ${notes.length > 0 ? `<div style="padding:8px 10px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);font-size:12px;margin-bottom:10px;">
-                  <strong>Catatan (${notes[0].penulis_nama}):</strong> ${notes[0].catatan}
+                  <strong>Catatan (${esc(notes[0].penulis_nama)}):</strong> ${esc(notes[0].catatan)}
                 </div>` : ''}
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-primary btn-sm" onclick="window.updateStatusReview('${s.id}', 'disetujui')">Setujui</button>
-                  <button type="button" class="btn btn-danger btn-sm" onclick="window.openCatatanModal('${s.id}')">Minta Revisi / Catatan</button>
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="window.editSampel('${s.id}')">Periksa Detail</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="updateStatusReview('${s.id}', 'disetujui')">Setujui</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="openCatatanModal('${s.id}')">Minta Revisi</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="editSampel('${s.id}')">Periksa Detail</button>
                 </div>
               </div>
             `;
@@ -1623,25 +1768,17 @@
       `;
     }
 
-    window.updateStatusReview = async function(id, status) {
-      if (IS_PREVIEW) {
-        const s = state.sampelList.find(x => x.id === id);
-        if (s) s.status_validasi = status;
-        showToast(`Status diperbarui menjadi ${status}.`, 'success');
-        renderNav(); return renderMain();
-      }
-      try {
-        const { error } = await supabase.from('sampel_susenas').update({ status_validasi: status, updated_at: new Date().toISOString() }).eq('id', id);
-        if (error) throw error;
-        await loadDataFromSupabase();
-        showToast('Status review disimpan.', 'success');
-        renderNav(); renderMain();
-      } catch (err) { showToast(err.message, 'error'); }
-    };
+    function updateStatusReview(id, status) {
+      const s = state.sampelList.find(x => x.id === id);
+      if (s) s.status_validasi = status;
+      showToast(`Status diperbarui menjadi ${status}.`, 'success');
+      renderNav();
+      renderMain();
+    }
 
-    window.openCatatanModal = function(sampelId) {
+    function openCatatanModal(sampelId) {
       document.getElementById('modal-root').innerHTML = `
-        <div class="modal-backdrop" onclick="if(event.target===this) window.closeModal()">
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
           <div class="modal-box">
             <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">Tambah Catatan Revisi</h3>
             <div class="form-group">
@@ -1649,41 +1786,32 @@
               <textarea id="modal-catatan-text" class="form-textarea" placeholder="Tuliskan item atau anomali yang perlu diperbaiki petugas..."></textarea>
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-              <button type="button" class="btn btn-secondary" onclick="window.closeModal()">Batal</button>
-              <button type="button" class="btn btn-danger" onclick="window.submitCatatan('${sampelId}')">Kirim Revisi</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Batal</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="submitCatatan('${sampelId}')">Kirim Revisi</button>
             </div>
           </div>
         </div>
       `;
-    };
+    }
 
-    window.submitCatatan = async function(sampelId) {
+    function submitCatatan(sampelId) {
       const text = document.getElementById('modal-catatan-text').value.trim();
       if (!text) return showToast('Catatan tidak boleh kosong.', 'error');
-      if (IS_PREVIEW) {
-        state.reviewNotes.unshift({
-          id: 'n-' + Date.now(), sampel_id: sampelId,
-          penulis_role: state.currentUser.role, penulis_nama: state.currentUser.nama_lengkap,
-          catatan: text, status_tindak_lanjut: 'open', created_at: new Date().toISOString()
-        });
-        const s = state.sampelList.find(x => x.id === sampelId);
-        if (s) s.status_validasi = 'revisi';
-        window.closeModal(); showToast('Catatan revisi dikirim.', 'success');
-        renderNav(); return renderMain();
-      }
-      try {
-        await supabase.from('catatan_review').insert({
-          sampel_id: sampelId, penulis_role: state.currentUser.role,
-          penulis_nama: state.currentUser.nama_lengkap, catatan: text, status_tindak_lanjut: 'open'
-        });
-        await supabase.from('sampel_susenas').update({ status_validasi: 'revisi', updated_at: new Date().toISOString() }).eq('id', sampelId);
-        await loadDataFromSupabase();
-        window.closeModal(); showToast('Catatan revisi disimpan.', 'success');
-        renderNav(); renderMain();
-      } catch (err) { showToast(err.message, 'error'); }
-    };
-
-    window.closeModal = function() { document.getElementById('modal-root').innerHTML = ''; };
+      state.reviewNotes.unshift({
+        id: 'n-' + Date.now(),
+        sampel_id: sampelId,
+        penulis_role: state.currentUser.role,
+        penulis_nama: state.currentUser.nama_lengkap,
+        catatan: text,
+        status_tindak_lanjut: 'open'
+      });
+      const s = state.sampelList.find(x => x.id === sampelId);
+      if (s) s.status_validasi = 'revisi';
+      closeModal();
+      showToast('Catatan revisi dikirim.', 'success');
+      renderNav();
+      renderMain();
+    }
 
     // =========================================================================
     // VIEW: REKAP & EKSPOR
@@ -1697,25 +1825,27 @@
         const matchSls = state.filterSls === 'semua' || s.kode_nks_sls === state.filterSls;
         return matchQ && matchSt && matchSls;
       });
+      const gk = getGK();
 
       return `
         <div class="topbar">
           <div>
-            <h1 class="page-title">Rekap & Ekspor Data</h1>
-            <p class="page-desc">Filter per SLS/NKS, ringkasan ART halaman depan KOR, dan jumlah komoditas KP.</p>
+            <h1 class="page-title">Rekap &amp; Ekspor Data</h1>
+            <p class="page-desc">Garis Kemiskinan aktif: <strong>${formatRp(gk)} / kapita / bulan</strong>.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.exportCSV()">Ekspor CSV</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.exportJSON()">Ekspor JSON</button>
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.printRekap()">Cetak / PDF</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportCSV()">Ekspor CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportJSON()">Ekspor JSON</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="printRekap()">Cetak / PDF</button>
           </div>
         </div>
+
         <div class="card glass">
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-            <input class="form-input" style="max-width:240px;" placeholder="Cari SLS / kode / nama KRT..." value="${state.searchQuery}" oninput="state.searchQuery=this.value; renderMain()" />
+            <input class="form-input" style="max-width:240px;" placeholder="Cari SLS / kode / nama KRT..." value="${esc(state.searchQuery)}" oninput="state.searchQuery=this.value; renderMain()" />
             <select class="form-select" style="max-width:170px;" onchange="state.filterSls=this.value; renderMain()">
               <option value="semua">Semua SLS/NKS</option>
-              ${allSls.map(sls => `<option value="${sls}" ${state.filterSls === sls ? 'selected' : ''}>${sls}</option>`).join('')}
+              ${allSls.map(sls => `<option value="${esc(sls)}" ${state.filterSls === sls ? 'selected' : ''}>${esc(sls)}</option>`).join('')}
             </select>
             <select class="form-select" style="max-width:170px;" onchange="state.filterStatus=this.value; renderMain()">
               <option value="semua" ${state.filterStatus === 'semua' ? 'selected' : ''}>Semua Status</option>
@@ -1728,101 +1858,21 @@
           ${filtered.length === 0 ? `<div class="empty-state">Belum ada data yang sesuai filter.</div>` : `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>SLS / RT</th><th>Nama KRT</th><th>ART (Balita)</th><th>Komoditas IV.1 / IV.2</th><th>Total/Bln</th><th>Status</th><th>Aksi</th></tr></thead>
+              <thead><tr><th>SLS / RT</th><th>Nama KRT</th><th>ART (Balita)</th><th>IV.1 / IV.2</th><th>Total/Bln</th><th>Per Kapita</th><th>Kesejahteraan</th><th>Status</th><th>Aksi</th></tr></thead>
               <tbody>
-                ${filtered.map(s => `
-                  <tr>
-                    <td><strong>${s.kode_nks_sls || '-'}</strong><br><span style="font-size:11.5px;color:var(--text-muted);">RT ${s.no_sampel_rt || '-'}</span></td>
-                    <td>${s.nama_krt}</td>
-                    <td>${s.jml_art_total || 0} <span style="font-size:11.5px;color:var(--text-muted);">(${s.jml_art_balita || 0})</span></td>
-                    <td>${s.jumlah_komoditas_iv1 || 0} / ${s.jumlah_komoditas_iv2 || 0}</td>
-                    <td><strong>${formatRp(s.rekap?.total_pengeluaran_bulanan)}</strong></td>
-                    <td>${statusBadge(s.status_validasi)}</td>
-                    <td><button type="button" class="btn btn-secondary btn-sm" onclick="window.editSampel('${s.id}')">Edit</button></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>`}
-        </div>
-      `;
-    }
-
-    window.exportCSV = function() {
-      const headers = ['SLS/NKS', 'No RT', 'Kode Sampel', 'Nama KRT', 'ART Total', 'ART Balita', 'ART >=5', 'ART >=10', 'Komoditas IV.1', 'Komoditas IV.2', 'Status', 'Total/Bln'];
-      const rows = state.sampelList.map(s => [
-        s.kode_nks_sls, s.no_sampel_rt, s.kode_sampel, s.nama_krt,
-        s.jml_art_total || 0, s.jml_art_balita || 0, s.jml_art_5plus || 0, s.jml_art_10plus || 0,
-        s.jumlah_komoditas_iv1 || 0, s.jumlah_komoditas_iv2 || 0,
-        s.status_validasi, s.rekap?.total_pengeluaran_bulanan || 0
-      ]);
-      const csv = [headers, ...rows].map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = 'rekap-validasi-susenas-2027.csv';
-      a.click();
-    };
-
-    window.exportJSON = function() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state.sampelList, null, 2)], { type: 'application/json' }));
-      a.download = 'rekap-validasi-susenas-2027.json';
-      a.click();
-    };
-
-    window.printRekap = function() {
-      const w = window.open('', '_blank');
-      const rows = state.sampelList.map(s => `
-        <tr>
-          <td>${s.kode_nks_sls || '-'}</td><td>RT ${s.no_sampel_rt || '-'}</td><td>${s.nama_krt}</td>
-          <td>${s.jml_art_total || 0} (${s.jml_art_balita || 0})</td>
-          <td>${s.jumlah_komoditas_iv1 || 0} / ${s.jumlah_komoditas_iv2 || 0}</td>
-          <td>${s.status_validasi}</td><td><strong>${formatRp(s.rekap?.total_pengeluaran_bulanan)}</strong></td>
-        </tr>
-      `).join('');
-      w.document.write(`
-        <html><head><title>Rekap Validasi Susenas 2027</title>
-        <style>body{font-family:sans-serif;padding:24px;color:#0f172a}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{border:1px solid #cbd5e1;padding:8px;font-size:12px;text-align:left}th{background:#f1f5f9}</style></head>
-        <body><h2>Rekap Validasi Silang Susenas (VSEN27.K → VSEN27.KP)</h2>
-        <p>Dicetak: ${new Date().toLocaleString('id-ID')} • Total Sampel: ${state.sampelList.length}</p>
-        <table><thead><tr><th>SLS/NKS</th><th>No RT</th><th>Nama KRT</th><th>ART (Balita)</th><th>IV.1 / IV.2</th><th>Status</th><th>Total/Bln</th></tr></thead><tbody>${rows}</tbody></table>
-        <script>window.onload=()=>window.print();<\/script></body></html>
-      `);
-      w.document.close();
-    };
-
-    // =========================================================================
-    // VIEW: MANAJEMEN TIM (ADMIN — ATUR SLS/NKS PER PETUGAS)
-    // =========================================================================
-    function viewTim() {
-      return `
-        <div class="topbar">
-          <div>
-            <h1 class="page-title">Manajemen Tim &amp; Pembagian SLS/NKS</h1>
-            <p class="page-desc">Tetapkan 1, 2, atau lebih SLS/NKS tugas untuk setiap petugas (target 10 RT per SLS/NKS).</p>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="window.openUserModal()">+ Tambah Akun</button>
-        </div>
-        <div class="card glass">
-          ${state.timUsers.length === 0 ? `<div class="empty-state">Belum ada akun tim.</div>` : `
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Username</th><th>Nama Lengkap</th><th>Peran</th><th>SLS / NKS Tugas</th><th>Status</th><th>Aksi</th></tr></thead>
-              <tbody>
-                ${state.timUsers.map(u => {
-                  const slsArr = parseSlsList(u.nks_sls_tugas);
-                  const slsHtml = slsArr.length ? slsArr.map(s => `<span class="sls-chip">${s}</span>`).join('') : `<span style="color:var(--text-muted);font-size:12px;">${u.role === 'tim_sosial' ? 'Semua Wilayah' : 'Belum diatur'}</span>`;
+                ${filtered.map(s => {
+                  const wf = evalKesejahteraan(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total);
                   return `
                     <tr>
-                      <td><strong>${u.username}</strong></td>
-                      <td>${u.nama_lengkap}<br><span style="font-size:11.5px;color:var(--text-muted);">${u.wilayah_tugas || '-'}</span></td>
-                      <td><span class="badge ${u.role === 'tim_sosial' ? 'badge-info' : 'badge-ok'}">${u.role === 'tim_sosial' ? 'Tim Sosial' : 'Petugas'}</span></td>
-                      <td>${slsHtml}</td>
-                      <td>${u.is_active ? '<span class="badge badge-ok">Aktif</span>' : '<span class="badge badge-muted">Nonaktif</span>'}</td>
-                      <td style="display:flex;gap:6px;">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="window.openUserModal('${u.id}')">Atur SLS</button>
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="window.toggleUserActive('${u.id}', ${!u.is_active})">${u.is_active ? 'Nonaktifkan' : 'Aktifkan'}</button>
-                      </td>
+                      <td><strong>${esc(s.kode_nks_sls)}</strong><br><span style="font-size:11.5px;color:var(--text-muted);">RT ${esc(s.no_sampel_rt)}</span></td>
+                      <td>${esc(s.nama_krt)}</td>
+                      <td>${s.jml_art_total} <span style="font-size:11.5px;color:var(--text-muted);">(${s.jml_art_balita})</span></td>
+                      <td>${s.jumlah_komoditas_iv1 || 0} / ${s.jumlah_komoditas_iv2 || 0}</td>
+                      <td><strong>${formatRp(s.rekap?.total_pengeluaran_bulanan)}</strong></td>
+                      <td>${formatRp(wf.perKapita)}</td>
+                      <td>${welfareBadge(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total)}</td>
+                      <td>${statusBadge(s.status_validasi)}</td>
+                      <td><button type="button" class="btn btn-secondary btn-sm" onclick="editSampel('${s.id}')">Edit</button></td>
                     </tr>
                   `;
                 }).join('')}
@@ -1833,16 +1883,88 @@
       `;
     }
 
-    window.openUserModal = function(editId = '') {
+    function exportCSV() {
+      const headers = ['SLS/NKS', 'No RT', 'Kode Sampel', 'Nama KRT', 'ART Total', 'ART Balita', 'IV.1', 'IV.2', 'Total/Bln', 'Per Kapita', 'Kesejahteraan', 'Status'];
+      const rows = state.sampelList.map(s => {
+        const wf = evalKesejahteraan(s.rekap?.total_pengeluaran_bulanan, s.jml_art_total);
+        return [
+          s.kode_nks_sls, s.no_sampel_rt, s.kode_sampel, s.nama_krt,
+          s.jml_art_total, s.jml_art_balita, s.jumlah_komoditas_iv1, s.jumlah_komoditas_iv2,
+          s.rekap?.total_pengeluaran_bulanan || 0, wf.perKapita,
+          wf.isSejahtera ? 'Sejahtera' : 'Tidak Sejahtera', s.status_validasi
+        ];
+      });
+      const csv = [headers, ...rows].map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'rekap-validasi-susenas-2027.csv';
+      a.click();
+    }
+
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ garisKemiskinan: getGK(), sampelList: state.sampelList }, null, 2)], { type: 'application/json' }));
+      a.download = 'rekap-validasi-susenas-2027.json';
+      a.click();
+    }
+
+    function printRekap() {
+      window.print();
+    }
+
+    // =========================================================================
+    // VIEW: MANAJEMEN TIM (KHUSUS ADMIN)
+    // =========================================================================
+    function viewTim() {
+      return `
+        <div class="topbar">
+          <div>
+            <h1 class="page-title">Manajemen Tim &amp; Pembagian SLS/NKS</h1>
+            <p class="page-desc">Kelola akun petugas &amp; tim sosial serta daftar SLS/NKS tugas.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openUserModal()">+ Tambah Akun</button>
+        </div>
+        <div class="card glass">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Username</th><th>Nama Lengkap</th><th>Peran</th><th>SLS / NKS Tugas</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${state.timUsers.map(u => {
+                  const slsArr = parseSlsList(u.nks_sls_tugas);
+                  const slsHtml = slsArr.length
+                    ? slsArr.map(s => `<span class="sls-chip">${esc(s)}</span>`).join('')
+                    : `<span style="color:var(--text-muted);font-size:12px;">${u.role === 'tim_sosial' ? 'Semua Wilayah' : 'Belum diatur'}</span>`;
+                  return `
+                    <tr>
+                      <td><strong>${esc(u.username)}</strong></td>
+                      <td>${esc(u.nama_lengkap)}<br><span style="font-size:11.5px;color:var(--text-muted);">${esc(u.wilayah_tugas || '-')}</span></td>
+                      <td><span class="badge ${u.role === 'tim_sosial' ? 'badge-info' : 'badge-ok'}">${u.role === 'tim_sosial' ? 'Tim Sosial' : 'Petugas'}</span></td>
+                      <td>${slsHtml}</td>
+                      <td>${u.is_active ? '<span class="badge badge-ok">Aktif</span>' : '<span class="badge badge-muted">Nonaktif</span>'}</td>
+                      <td style="display:flex;gap:6px;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="openUserModal('${u.id}')">Atur SLS</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleUserActive('${u.id}', ${!u.is_active})">${u.is_active ? 'Nonaktifkan' : 'Aktifkan'}</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openUserModal(editId = '') {
       const u = editId ? state.timUsers.find(x => x.id === editId) : null;
       const slsVal = u ? parseSlsList(u.nks_sls_tugas).join(', ') : '';
       document.getElementById('modal-root').innerHTML = `
-        <div class="modal-backdrop" onclick="if(event.target===this) window.closeModal()">
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
           <div class="modal-box">
             <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">${u ? 'Edit Akun & Pembagian SLS/NKS' : 'Tambah Akun Tim'}</h3>
-            <div class="form-group"><label class="form-label">Username</label><input id="u-username" class="form-input" value="${u?.username || ''}" ${u ? 'readonly' : ''} placeholder="contoh: petugas03" /></div>
-            ${!u ? `<div class="form-group"><label class="form-label">Password</label><input id="u-pass" type="text" class="form-input" placeholder="Minimal 6 karakter" /></div>` : ''}
-            <div class="form-group"><label class="form-label">Nama Lengkap</label><input id="u-nama" class="form-input" value="${u?.nama_lengkap || ''}" placeholder="Nama petugas/supervisor" /></div>
+            <div class="form-group"><label class="form-label">Username</label><input id="u-username" class="form-input" value="${esc(u?.username || '')}" ${u ? 'readonly' : ''} placeholder="contoh: petugas03" /></div>
+            ${!u ? `<div class="form-group"><label class="form-label">Password</label><input id="u-pass" type="text" class="form-input" value="123456" /></div>` : ''}
+            <div class="form-group"><label class="form-label">Nama Lengkap</label><input id="u-nama" class="form-input" value="${esc(u?.nama_lengkap || '')}" placeholder="Nama petugas/supervisor" /></div>
             <div class="form-group">
               <label class="form-label">Peran</label>
               <select id="u-role" class="form-select">
@@ -1850,97 +1972,48 @@
                 <option value="tim_sosial" ${u?.role === 'tim_sosial' ? 'selected' : ''}>Tim Sosial</option>
               </select>
             </div>
-            <div class="form-group"><label class="form-label">Kecamatan / Wilayah</label><input id="u-wilayah" class="form-input" value="${u?.wilayah_tugas || ''}" placeholder="Contoh: Kec. Soko" /></div>
+            <div class="form-group"><label class="form-label">Kecamatan / Wilayah</label><input id="u-wilayah" class="form-input" value="${esc(u?.wilayah_tugas || '')}" placeholder="Contoh: Kec. Soko" /></div>
             <div class="form-group">
               <label class="form-label">Daftar SLS / NKS Tugas (pisahkan dengan koma)</label>
-              <input id="u-sls" class="form-input" value="${slsVal}" placeholder="Contoh: NKS 0101, NKS 0102" />
-              <div style="font-size:11.5px;color:var(--text-muted);">Bisa 1 SLS, 2 SLS, atau lebih. Setiap SLS otomatis ditargetkan 10 RT.</div>
+              <input id="u-sls" class="form-input" value="${esc(slsVal)}" placeholder="Contoh: NKS 0101, NKS 0102" />
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-              <button type="button" class="btn btn-secondary" onclick="window.closeModal()">Batal</button>
-              <button type="button" class="btn btn-primary" onclick="window.submitUserModal('${editId}')">Simpan</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Batal</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="submitUserModal('${editId}')">Simpan</button>
             </div>
           </div>
         </div>
       `;
-    };
+    }
 
-    window.submitUserModal = async function(editId) {
+    function submitUserModal(editId) {
       const username = document.getElementById('u-username').value.trim();
       const nama_lengkap = document.getElementById('u-nama').value.trim();
       const role = document.getElementById('u-role').value;
       const wilayah_tugas = document.getElementById('u-wilayah').value.trim();
       const nks_sls_tugas = parseSlsList(document.getElementById('u-sls').value);
       const passEl = document.getElementById('u-pass');
-      const password_hash = passEl ? passEl.value : undefined;
+      const password_hash = passEl ? passEl.value : '123456';
 
-      if (!username || !nama_lengkap || (!editId && !password_hash)) return showToast('Lengkapi kolom wajib.', 'error');
+      if (!username || !nama_lengkap) return showToast('Username dan Nama Lengkap wajib diisi.', 'error');
 
-      if (IS_PREVIEW) {
-        if (editId) {
-          const idx = state.timUsers.findIndex(x => x.id === editId);
-          if (idx >= 0) state.timUsers[idx] = { ...state.timUsers[idx], nama_lengkap, role, wilayah_tugas, nks_sls_tugas };
-          showToast('Pembagian SLS/NKS diperbarui.', 'success');
-        } else {
-          state.timUsers.unshift({ id: 'u-' + Date.now(), username, password_hash, nama_lengkap, role, wilayah_tugas, nks_sls_tugas, is_active: true });
-          showToast('Akun baru ditambahkan.', 'success');
-        }
-        window.closeModal(); return renderMain();
+      if (editId) {
+        const idx = state.timUsers.findIndex(x => x.id === editId);
+        if (idx >= 0) state.timUsers[idx] = { ...state.timUsers[idx], nama_lengkap, role, wilayah_tugas, nks_sls_tugas };
+        showToast('Pembagian SLS/NKS diperbarui.', 'success');
+      } else {
+        state.timUsers.unshift({ id: 'u-' + Date.now(), username, password_hash, nama_lengkap, role, wilayah_tugas, nks_sls_tugas, is_active: true });
+        showToast('Akun baru ditambahkan.', 'success');
       }
-      try {
-        if (editId) {
-          const { error } = await supabase.from('tim_pengguna').update({ nama_lengkap, role, wilayah_tugas, nks_sls_tugas }).eq('id', editId);
-          if (error) throw error;
-        } else {
-          const { error } = await supabase.from('tim_pengguna').insert({ username, password_hash, nama_lengkap, role, wilayah_tugas, nks_sls_tugas, is_active: true });
-          if (error) throw error;
-        }
-        await loadDataFromSupabase();
-        window.closeModal(); showToast('Data akun disimpan.', 'success'); renderMain();
-      } catch (err) { showToast(err.message, 'error'); }
-    };
-
-    window.toggleUserActive = async function(id, nextState) {
-      if (IS_PREVIEW) {
-        const u = state.timUsers.find(x => x.id === id);
-        if (u) u.is_active = nextState;
-        return renderMain();
-      }
-      try {
-        const { error } = await supabase.from('tim_pengguna').update({ is_active: nextState }).eq('id', id);
-        if (error) throw error;
-        await loadDataFromSupabase(); renderMain();
-      } catch (err) { showToast(err.message, 'error'); }
-    };
-
-    async function boot() {
-      if (IS_PREVIEW) {
-        document.getElementById('preview-banner').classList.remove('hidden');
-        document.getElementById('preview-quick-login').classList.remove('hidden');
-        initPreviewData();
-        return;
-      }
-      try {
-        const { data: { session } } = await supabase.auth.getSession();
-        if (session?.user) {
-          state.currentUser = {
-            id: session.user.id, username: session.user.email,
-            nama_lengkap: session.user.email.split('@')[0], role: 'admin',
-            wilayah_tugas: 'Semua Wilayah', nks_sls_tugas: []
-          };
-          await loadDataFromSupabase();
-          return enterApp();
-        }
-        const savedTim = localStorage.getItem('susenasval_tim_user');
-        if (savedTim) {
-          state.currentUser = JSON.parse(savedTim);
-          await loadDataFromSupabase();
-          return enterApp();
-        }
-      } catch (err) { console.error(err); }
+      closeModal();
+      renderMain();
     }
 
-    boot();
+    function toggleUserActive(id, nextState) {
+      const u = state.timUsers.find(x => x.id === id);
+      if (u) u.is_active = nextState;
+      renderMain();
+    }
   </script>
 </body>
 </html>
